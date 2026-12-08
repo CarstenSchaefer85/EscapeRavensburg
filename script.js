@@ -1,320 +1,325 @@
-const solution = "BURGEN";
+const questions = [
+    {
+        title: "Frage 1: Rathaus und Oberbürgermeisterwahl",
+        type: "selection",
+        question: `Alle 8 Jahre wird in Ravensburg der Oberbürgermeister gewählt. Bei der letzten Wahl verteilten sich 28.000 gültige Stimmen auf vier Kanditaten. Der Sieger konnte schließlich 2.000, 4.000 und 6.000 Stimmen mehr auf sich vereinigen als seine drei Konkurrenten.
+Wie viele Stimmen hat der neue Oberbürgermeister erhalten?`,
+        answers: ["6000", "8000", "10000", "12000"],
+        solutions: ["10000"],
+        explanation: `Es gab vier OB Kanditanten A, B, C, und D. A hat die Wahl gewonnen.
+(1) A+B+C+D = 28000 (Es wurden 28.000 Stimmen für alle Kandidaten abgegeben)
+(2) A = B+2000 (Kandidat A hat 2000 Stimmen mehr geholt wir Kandidat B)
+(3) A = C+4000 (Kandidat A hat 4000 Stimmen mehr geholt wir Kandidat C)
+(4) A = D+6000 (Kandidat A hat 6000 Stimmen mehr geholt wir Kandidat D)
+Nun setzt man die Gleichungen (2)-(4) in Gleichung (1) ein:
+A+(A-2000)+(A-4000)+(A-6000)=28000
+Die Kandiaten haben folgende Anzahl an Stimmen erhalten:
+A=10000; B=8000; C=6000; D=4000`
+    },
+    {
+        title: "Frage 2: Sparkasse Ravensburg / Waagehaus",
+        type: "number",
+        question: `Auf einer gewöhnlichen Balkenwaage sind folgende Gegenstände im Gleichgewicht:
+TODO: Beschreibung als Bilder
+- Quadrat mit Kreis und zwei Dreieck
+- Kreis mit Dreieck und Fünfeck
+- Quadrat mit zwei Fünfecken
+Wie viele Dreiecke wiegt ein Fünfeck?`,
+        answers: [],
+        solutions: ["3"],
+        explanation: `Aus der Frage ergeben sich folgende Gleichungen:
+(1) Q  = K+2D   (Quadrat mit Kreis und zwei Dreieck)
+(2) K  = D+F    (Kreis mit Dreieck und Fünfeck)
+(3) Q = 2F      (Quadrat mit zwei Fünfecken)
+Nach ineinander einsetzen und umformen ergibt sich:
+2F = Q = K+2D = 3D+F  → F = 3D`
+    },
+    {
+        title: "Frage 3: Hexenhammer",
+        type: "selection",
+        question: `Im Jahr 1484 leitete der päpstliche Inquisitor Heinrich Kramer in Ravensburg eine der ersten systematischen Hexenverfolgungen in Deutschland. Auf seinen Aufruf hin wurden sechs Frauen verhaftet und unter Folter befragt – ihnen wurde unter anderem vorgeworfen, Hagelunwetter und Überschwemmungen herbeigezaubert zu haben. Zwei der Frauen – Agnes Bader und Anna Mindelheimer – gestanden den Teufelspakt und wurden vor dem Stadtgericht zum Tod auf dem Scheiterhaufen verurteilt.
+Diese Ravensburger Prozesse markierten den Auftakt zu einer größeren Welle der Hexenverfolgung im Bodenseeraum. Insgesamt kamen mindestens 48 Frauen im Zuge dieser frühen Verfolgungen ums Leben.
+Aus seinen Erfahrungen in Ravensburg zog Kramer Schlüsse und verarbeitete diese im berüchtigten Buch Malleus Maleficarum (Hexenhammer), das 1486 erstmals erschien. Das Werk diente als Handbuch für Hexenjäger und beeinflusste die Verfolgungspraxis in Europa für Jahrhunderte.
+Sie stehen nun auf dem Holzmarkt. Finden Sie in der näheren Umgebung einen Hinweis auf folgende Frage: Wo wurden Agnes Bader und Anna Mindelheimer gefangen gehalten?
+(Hinweis: Beschränken Sie sich auf die historischen Gebäude.)`,
+        answers: ["Grüner Turm", "Frauentor", "Bauhütte", "Untere Mang"],
+        solutions: ["Grüner Turm"],
+        explanation: `Siehe Hinweistafel am Grünen Turm: Vom Mittelalter bis 1942 wurde der Turm als Gefängnis genutzt.`
+    },
+    {
+        title: "Frage 4: Zehntscheuer – Peter Pux",
+        type: "number",
+        question: `Beim Konzert von Peter Pux in der Zehntscheuer in Ravensburg nahmen 140 Gäste Getränke, 100 Gäste Essen, wobei 70 Gäste sowohl Getränke als auch Essen nahmen. 10 Gäste nahmen weder Getränke noch Essen.
+Wie viele Zuschauer waren insgesamt anwesend?`,
+        answers: [],
+        solutions: ["180"],
+        explanation: `A = 140 Gäste nehmen Getränke
+B = 100 Gäste nehmen Essen
+AB = 70 Gäste nehmen Essen und Getränke
+C = 10 nehmen weder Essen noch Getränke
+Anzahl der Gäste gesamt = (A-AB)+(B-AB)+AB+C = (140-70)+(100-70)+70+10 = 180`
+    },
+    {
+        title: "Frage 5: St. Jodok",
+        type: "selection",
+        question: `An welches schicksalhaftes Jahr erinnert ein Denkmal bei der Sankt Jodok Kirche?`,
+        answers: ["1929", "1943", "1956", "1978"],
+        solutions: ["1943"],
+        explanation: `Die Gedenktafel vor der Jodok Kirche erinnert an die 29 Ravensburger, die am 13.03.1943 in das Konzentrationslager Ausschwitz-Birkenau deportiert und in den Jahren 1943 und 1944 ermordet wurden.`
+    },
+    {
+        title: "Frage 6: Schwabenkinder",
+        type: "selection",
+        question: `Im 17. bis frühen 20. Jahrhundert wurden jedes Frühjahr tausende Kinder aus armen Bergregionen wie Tirol, Vorarlberg und der Schweiz nach Oberschwaben geschickt, um dort als Saisonarbeitskräfte – sogenannte Schwabenkinder – zu arbeiten. In Ravensburg fand einer der wichtigsten Vermittlungsmärkte statt.
+Ein Kunstwerk des Bildhauers Peter Lenk erinnert heute in der Bachstraße an dieses Kapitel der Geschichte.
+Welche Personengruppen werden in der Skulptur Ravensburger Kindermarkt (Schwabenkinder) von Peter Lenk dargestellt?`,
+        answers: ["Schwabenkinder, Mönche und Adelige", "Schwabenkinder, Lehrer und Stadtwächter", "Schwabenkinder, Bauern und Viehhändler", "Schwabenkinder, Kaufleute und Fabrikarbeiter"],
+        solutions: ["Schwabenkinder, Bauern und Viehhändler"],
+        explanation: `Bild XY`
+    },
+    {
+        title: "Frage 7: Bachstraße - GPS Kontrollpunkt",
+        type: "selection",
+        question: `Ein GPS-Kontrollpunkt befindet sich in der Bachstraße.
+Du möchtest zu einem bestimmten Zielpunkt navigieren, dessen GPS-Koordinaten 47 Grad 46.910 Min N, 9 Grad 36.841 Min E sind.
+In welche Richtung musst du dich vom Kontrollpunkt bewegen, um dieses Ziel zu erreichen?
+(Wähle die Himmelsrichtung aus, in die du dich am weiteesten bewegst.)`,
+        answers: ["Norden", "Osten", "Süden", "Westen"],
+        solutions: ["Osten"],
+        explanation: `GPS-Koordinaten der beiden Punkte:
+- Kontrollpunkt Bachstraße: 47 Grad 46.8799 Min N, 9 Grad 36.6539 Min E
+- Ravensburg-Puzzel von dem Rathaus Ravensburg: 47 Grad 46.910 Min N, 9 Grad 36.841 Min E
+Schritt 1: Vergleich der Breitengrade (Nord/Süd-Richtung)
+→ 47 Grad 46.8799 Min N ist kleiner als 47 Grad 46.910 Min N → Ravensburg-Puzzel liegt 0.031 Min nördlich vom Kontrollpunkt.
+Schritt 2: Vergleich der Längengrade (Ost/West-Richtung)
+→ 9 Grad 36.6539 Min E ist kleiner als 9 Grad 36.841 Min E → Ravensburg-Puzzel liegt 0.1871 Min östlich vom Kontrollpunkt.
+Vom Kontrollpunkt in der Bachstraße musst du nach Nordosten gehen, um zum Ravensburg-Puzzel zu gelangen.
+Da der Ravensburg-Puzzel deutlich weiter im Osten liegt als im Norden lautet die Antwort:
+Man muss nach Osten gehen.`
+    },
+    {
+        title: "Frage 8: Seelenhaus",
+        type: "number",
+        question: `Es ist das frühe 15. Jahrhundert in Ravensburg. Pilger ziehen durch die Stadt – sie sind auf dem Weg nach Santiago de Compostela. Doch nicht jeder hat Geld für eine Unterkunft.
+Genau hier tritt Fridrich Holbain, ein wohlhabender Patrizier (Erklärung!), auf den Plan.
+Er beschließt, ein Haus zu stiften, in dem diese Pilger Unterkunft finden – bezahlen sollen sie nicht mit Münzen, sondern mit Gebeten für seine Seele und die seiner Familie.
+So entsteht das Seelenhaus, ein Gebäude mitten in der Altstadt, das bis heute an diese Tradition erinnert. Die Inschrift an der Fassade verrät uns Details zum Gebäude.
+In welchem Jahr wurde das Seelenhaus von Fridrich Holbain gestiftet?
+(Warum wurde für ihn gebetet? Seelenhaus oder Seelhaus?)`,
+        answers: [],
+        solutions: ["1408"],
+        explanation: `Auf der Hinweisstafel an der Südseite des Seelenhauses steht:
+„Im Jahr 1408 nach Christi Geburt wurde dieses Haus von Fridrich Holbain begonnen und gestiftet.
+Im Jahr 1410 nach Christi Geburt starb Fridrich Holbain, der Stifter dieses Hauses, am Festtag der heiligen Apostel Peter und Paul.
+Betet zu Gott für ihn, dass er ihm gnädig sei. Amen.
+Renoviert im Jahr 1933, restauriert im Jahr 1934.“`
+    },
+    {
+        title: "Frage 9: Ravensburger Puzzel",
+        type: "number",
+        question: `Ravensburg ist bekannt als die Stadt der Puzzle. Ein besonderes Puzzle hat genauso viele Innenteile wie Randteile. Wie viele Teile hat dieses besondere Puzzle?
+(Hinweis: Es gibt zwei Lösungen. Hier ist aber nur nach einer der beiden gesucht.)`,
+        answers: [],
+        solutions: ["48", "60"],
+        explanation: `Seien n und m die Längen der Puzzleseiten. Für n, m>=2 gilt:
+Anzahl der Innenteile = (n-2)(m-2)
+Anzahl der Randteile  = 2n+2m-4
+Gleichsetzen und umformulieren liefert
+(n-4)(m-4) = 8
+Die möglichen Faktorisierungen von 8 sind:
+8 = 1x8: n=5, m=12
+8 = 2x4: n=6, m=8
+8 = 4x2: n=8, m=6
+8 = 8x1: n=12, m=5
+Es gibt also nur zwei Puzzles mit gleich vielen Innen- wie Außenteilen: 12x5 und 8x6.
+Diese Puzzel haben 60 bzw. 48 Teile.`
+    },
+    {
+        title: "Frage 10: Ratsstube",
+        type: "number",
+        question: `Herr und Frau Schmidt gehen zusammen mit drei befreundeten Ehepaaren auf eine Party in die Ratsstube. Bei der allgemeinen Begrüßung geben sich alle Freunde die Hand. Selbstverständlich gibt niemand sich selbst oder seinem Ehepartner die Hand.
+Wie oft kommt es zu einem Handschlag?`,
+        answers: [],
+        solutions: ["24"],
+        explanation: `Das erste Paar gibt dem zweiten, dritten und vierten Paar die Hand, also kommt es 12 mal zu einem Handschlag.
+Das zweite Paar gibt noch zusätzlich noch dem dritten und viertem Paar die Hand, also kommt es zusätzlich zu 8 mal zu einem Handschlag.
+Das dritte Paar gibt noch zusätzlich noch dem viertem Paar die Hand, also kommt es zusätzlich zu 4 mal zu einem Handschlag.
+Das vierte Paar hat bereits dem ersten, zweiten und viertem Paar die Hand gegeben.
+Also kommt es insgesamt zu 12+8+4=24 mal zu einem Handschlag.`
+    },
+    {
+        title: "Frage 11: Kornhaus/Bücherei",
+        type: "number",
+        question: `Wie viele Fenster hat die Bücherei auf der Seite die zum Rathaus zeigt?`,
+        answers: [],
+        solutions: ["15"],
+        explanation: `Bild XY`
+    },
+    {
+        title: "Frage 12: Humpis Quartier",
+        type: "selection",
+        question: `Die Familie Humpis war im Spätmittelalter eine der einflussreichsten Fernhandelsfamilien in Ravensburg.
+Um 1380 schlossen sie sich mit anderen Familien zur Großen Ravensburger Handelsgesellschaft zusammen.
+Diese Gesellschaft betrieb Handel mit Tüchern und Stoffen bis nach Spanien und Italien und war damit eine der größten deutschen Handelsgesellschaften dieser Zeit.
+Die Humpis waren dabei die bedeutendsten Mitglieder und prägten die Geschichte der Reichsstadt Ravensburg nachhaltig.
+Welches Wappentier repräsentiert die Familie Humpis und dient als Maskottchen des Museums?
+(Kontrollieren, dass das Wappen außen hängt)`,
+        answers: ["Löwe", "Windhund", "Adler", "Bär"],
+        solutions: ["Windhund"],
+        explanation: `Der Name Humpis leitet sich vom mittelhochdeutschen Huntpize ab, was so viel wie Hundebiss bedeutet.
+Im Familienwappen der Humpis sind drei Windhunde abgebildet – ein Symbol für Adel, Schnelligkeit und Durchsetzungsvermögen.
+Diese edlen Jagdhunde galten im Mittelalter als Ausdruck noblen Selbstbewusstseins.
+Der Windhund ist daher nicht nur ein Wappentier, sondern auch das Maskottchen des Museums Humpis-Quartier in Ravensburg.`
+    },
+    {
+        title: "Frage 13: Ravensburger Heimatlied",
+        type: "selection",
+        question: `Welches Wort kommt im Ravensburger Heimatlied am häufigsten vor?`,
+        answers: ["Ravensburg", "Stadt", "tausendmal", "Schussental"],
+        solutions: ["tausendmal"],
+        explanation: `Bild XY mit Zählung der Wörter`
+    },
+    {
+        title: "Frage 14: Mehlsack",
+        type: "number",
+        question: `Der Mehlsack-Turm ist 51 Meter hoch und hat 253 Stufen bis zur Plattform.
+Ein Besucher steigt den Turm in einem wiederholten Rhythmus:
+Erst 1 Stufe, dann 2 Stufen, danach 3 Stufen,
+und wiederholt diesen Zyklus, bis er die Plattform erreicht.
+Frage: Wie viele Schritte muss der Besucher insgesamt machen, um die Plattform zu erreichen?`,
+        answers: [],
+        solutions: ["127"],
+        explanation: `Ein kompletter Zyklus hat 1 + 2 + 3 = 6 Stufen. Jeder Zyklus hat 3 Schritte.
+253 ÷ 6 = 42 volle Zyklen → 42 × 6 = 252 Stufen
+Rest = 253 − 252 = 1 Stufe → benötigt 1 weiteren Schritt
+42 Zyklen × 3 Schritte pro Zyklus + ein Schritt = 127 Schritte
+Der Besucher benötigt 127 Schritte, um die Plattform des Mehlsacks zu erreichen.`
+    },
+    {
+        title: "Frage 15: Veitsburg – Heinrich der Löwe",
+        type: "number",
+        question: `Bei einem Turnier, bei dem sich Ritter mit der Lanze aus dem Sattel stoßen, tritt jeder Ritter gegen jeden der anderen genau einmal an.
+Nach den erfolgten 36 Waffengängen wird Ritter Kunibert vom Berg einmal mehr zum Sieger gekürt.
+Sein jüngerer Bruder, Ritter Eberhart der Rote, der zum ersten Mal bei dem Turnier mitmachte, belegte leider nur den vorletzten Platz.
+Auf welchem Platz genau war Eberhart?`,
+        answers: [],
+        solutions: ["8"],
+        explanation: `Sei n die Anzahl der Teilnehmer. Teilnehmer n tritt gegen (n-1) Konkurrenten an; Teilnehmer (n-1) gegen (n-2) Konkurrenten (den Waffengang gegen Teilnehmer n haben wir bei diesem schon mitgezählt), Teilnehmer (n-2) gegen (n-3) Konkurrenten, usw. Insgesamt gibt es also
+(n-1)+(n-2)+(n-3)+...+2+1 = n(n-1)/2 = 36
+n(n-1)/2 = 36
+n2-n-72 = 0
+n = 1/2+sqrt(1/4+72) = 9
+Es nehmen also genau 9 Ritter an dem Turnier teil; Ritter Eberhart wurde also Achter.`
+    }
+];
 
 let current = 0;
 let score = 0;
 
+const login = document.getElementById("login");
+document.title = "Escape Ravensburg";
+document.getElementById("loginTitle").textContent = "Escape Ravensburg";
+document.getElementById("loginText").textContent = "";
+document.getElementById("code").style.display = "none";
+login.querySelector("button").textContent = "Quiz starten";
 
-// Speichert, ob eine Frage richtig beantwortet wurde
-let questionResults = new Array(12).fill(false);
-let answeredQuestions = new Array(12).fill(false);
-// Freigeschaltete Buchstaben
-let unlockedLetters = new Array(solution.length).fill(false);
-
-const login = {
-    title: "Liebe Martina ❤️<br>Alles Gute zum Geburtstag",
-    txt: `
-        <p>
-            Ich habe ein kleines Rätsel für dich vorbereitet.<br>
-        </p>
-        <p>
-            Gib zuerst dein dein Geburtsdatum ein:
-        </p>
-    `
-};
-
-const intro = {
-    title: "Eine Reise durch unsere gemeinsame Geschichte",
-    txt: `
-        <p>
-Willkommen zu einer ganz besonderen Reise durch unsere gemeinsame Geschichte.
-<br><br>
-Heute führt uns diese Reise zu zwei Burgen: <br>Burg Eisenberg und Burg Hohenfreyberg.
-<br><br>
-Auf einer mittelalterlichen Burg spielte sich ein großer Teil des Lebens innerhalb der Burgmauern ab. 
-Hier wurde gewohnt, gearbeitet, gefeiert, getanzt und gelacht. 
-Von hier aus brachen die Menschen zu Reisen auf, empfingen Gäste, schlossen Freundschaften und erlebten Geschichten, die noch lange weitererzählt wurden.
-<br><br>
-Und auch unsere gemeinsame Geschichte besteht aus vielen solchen Geschichten.
-Von unserem ersten gemeinsamen Zuhause über Reisen, Konzerte und Tänze bis hin zu all den kleinen und großen Momenten, die unser gemeinsames Leben ausmachen.
-Heute wollen dir uns auf eine kleine Zeitreise durch diese Erinnerungen begeben.
-<br><br>
-Dieses Krypto Box gehört dir.
-Sie enthält den nächsten Teil deines Geschenkes.
-<br><br>
-Allerdings ist sie verschlossen und den Schlüssel musst du dir erst erspielen.
-In zwölf Fragen geht es nicht nur um das Leben auf mittelalterlichen Burgen, sondern vor allem um unsere gemeinsame Geschichte.
-Bei jeder Frage gibt es eine richtige Antwort.
-Wenn du ausreichend Fragen richtig beantwortet hast, wirst du am Ende ein Lösungswort erhalten.
-Dieses Lösungswort ist dein Schlüssel.
-Erst wenn du das Lösungswort gefunden hast, darf die Krypto Box geöffnet werden.
-Was dich darin erwartet, bleibt bis dahin ein Geheimnis.
-<br><br>
-Bist du bereit, dich auf die Reise durch unsere gemeinsame Geschichte zu begeben?
-Dann betritt die Burg Eisenberg und starte mit unserem Burg-Quiz.
-        </p>
-    `
-};
-
-const middle = {
-    title: "🏰 Burg Hohenfreyberg<br>Die Welt außerhalb der Burgmauern",
-    txt: `
-        <p>
-Von Burg Eisenberg führt unsere Reise nun weiter zur Burg Hohenfreyberg.
-<br><br>
-Hinter uns liegen die Gemächer, das gemeinsame Zuhause und das Leben innerhalb der Burgmauern. Dort haben wir uns mit unserem Alltag, unseren Mitbewohnern, unseren kleinen Gewohnheiten und den Dingen beschäftigt, die unser gemeinsames Zuhause ausmachen.
-<br><br>
-Doch selbst die dicksten Burgmauern konnten die Menschen nicht davon abhalten, neugierig auf die Welt dahinter zu sein. Es wurde gehandelt, gereist, gefeiert und neue Orte wurden entdeckt. Bei Festen traf man auf andere Menschen, bei Turnieren wurde sich gemessen und auf Reisen entstanden Geschichten, die man später am heimischen Herd erzählen konnte.
-<br><br>
-Auch unsere gemeinsame Geschichte ist längst über die eigenen vier Wände hinausgewachsen. Wir haben neue Orte entdeckt, besondere Veranstaltungen erlebt, gemeinsam gefeiert, uns gegenseitig angefeuert und immer wieder neue Erinnerungen gesammelt.
-<br><br>
-Auf Burg Hohenfreyberg geht es deshalb um all die Abenteuer, Erlebnisse und besonderen Momente, die wir außerhalb unserer eigenen vier Wände miteinander geteilt haben.
-<br><br>
-Die Reise geht weiter …
-        </p>
-    `
-};
-
-const resultText = (score, total, solutionText) => ({ 
-title: "Dein Schlüssel", 
-txt: `Zwölf Fragen, zwei Burgen und unzählige Erinnerungen liegen nun hinter uns. 
-Wir sind durch unsere gemeinsamen Gemächer gereist, haben ferne Länder besucht, getanzt, gelacht, gefeiert und uns gegenseitig bei unseren kleinen und großen Abenteuern unterstützt. 
-Und nun ist der Moment gekommen, an dem sich die nächste Tür unserer gemeinsamen Reise öffnet. 
-<br><br> 
-Du hast <strong>${score} von ${total} Fragen</strong> richtig beantwortet. 
-Jede richtige Antwort hat dir einen Teil des Schlüssels geliefert. 
-Aus deinen Antworten ergibt sich folgendes Lösungswort: 
-<div style="text-align: center;">
-	<h1>${solutionText}</h1>
-</div>
-Das ist dein Schlüssel.
-Die Krypto Box hast du seit Beginn unserer Reise bei dir. 
-<br><br> 
-<strong>🎁 Du darfst die Box jetzt öffnen.</strong>` 
-});
-
-let questions = [
-{
-	title: "⚔️ Frage 1 – Der Einzug",
-	context:"Eine Burg war nicht nur ein Ort der Verteidigung, sondern vor allem das Zuhause ihrer Bewohner. Wer seine eigenen Gemächer bezog, begann damit einen neuen Abschnitt seines Lebens.\n\nEin solcher neuer Abschnitt begann auch für uns, als aus zwei Wohnungen ein gemeinsames Zuhause wurde.",
-	question:"In welchem Monat sind wir im Jahr 2023 zusammengezogen?",
-	anser:["April","Juni","August","Oktober"],
-	correct: 2
-},
-{
-	title: "🏠 Frage 2 – Die Gemächer des Burgherrn",
-	context:"Auf einer Burg hatte jeder Raum seine eigene Funktion. Während der große Saal für Feste und Zusammenkünfte genutzt wurde, waren die privaten Gemächer der Ort, an dem man sich zurückziehen konnte.\n\nUnd wie bei jeder Burg verrät auch die Einrichtung unserer früheren Wohnungen einiges über die Zeit, in der wir dort gelebt haben.",
-	question:"Welche Farbe hatte die Küche in Carstens Wohnung in der Grüner-Turm-Straße 2?",
-	anser:["Blau","Rot","Grün","Gelb"],
-	correct: 1
-},
-{
-	title: "👥 Frage 3 – Das Leben mit den Burgbewohnern",
-	context:"Auf einer Burg lebten viele Menschen zusammen: die Burgherren mit ihren Familien, Bedienstete, Handwerker, Soldaten und Gäste. Da konnte es schon einmal vorkommen, dass man sich auf engem Raum arrangieren musste.\n\nGanz ähnlich ging es zeitweise in der Zeughausstraße 14 zu. Dort wechselten die Bewohner, Gäste kamen und gingen – und die Liste der Menschen, mit denen wir unter einem Dach gelebt haben, wurde immer länger.",
-	question:"Mit wie vielen Personen haben wir bereits zusammen in der Zeughausstraße 14 gewohnt?",
-	anser:["8","10","12","14"],
-	correct: 2
-},
-{
-	title: "🛋️ Frage 4 – Der Thron der Burg",
-	context:"Nach einem langen Tag auf der Burg gab es wohl kaum etwas Schöneres, als sich in den eigenen Gemächern niederzulassen. Ein besonders bequemer Platz war dabei dem Burgherren und seiner Gemahlin vorbehalten.\n\nUnser heutiger „Thron“ steht allerdings nicht in einem Rittersaal, sondern dort, wo viele unserer gemeinsamen Abende enden.",
-	question:"Welche Farbe hat unser Sofa?",
-	anser:["Anthrazit","Asphaltgrau","Granitgrau","Dunkelgrau"],
-	correct: 0
-},
-{
-	title: "💃 Frage 5 – Tanz auf dem Burghof",
-	context:"Bei einem großen Fest auf der Burg durfte natürlich getanzt werden. Musik spielte auf, die Gäste versammelten sich und auf dem Tanzboden konnte man zeigen, was man gelernt hatte.\n\nVom ersten Tanzschritt bis zu anspruchsvolleren Figuren haben wir uns gemeinsam über das Parkett bewegt. Einige Tänze begleiten uns dabei schon länger als andere.",
-	question:"Welchen der folgenden Tänze haben wir als letztes gelernt?",
-	anser:["Wiener Walzer","Slow Fox","Paso Doble","Jive"],
-	correct: 1
-},
-{
-	title: "🤡 Frage 6 – Der Hofnarr",
-	context:"Keine richtige Burg durfte einen Hofnarren vermissen. Seine Aufgabe war es, die Bewohner und Gäste zu unterhalten und sie mit Geschichten und Witzen zum Lachen zu bringen.\n\nÜber die Jahre haben sich auch bei uns einige ganz besondere Exemplare angesammelt. Manche sind lustig, manche eher fragwürdig – aber einer kann natürlich nur der beste sein.",
-	question:"Welcher ist der beste Witz?",
-	anser:["Blondine hinter der Glasscheibe","Zwei Mathematiker im Zug","Billardtisch auf dem Baum","Zwei Gurken im Gurkenglas"],
-	correct: 3
-},
-{
-	title: "🗺️ Frage 7 – Reisen in ferne Länder",
-	context:"Eine Burg lag häufig an wichtigen Handelswegen. Händler aus nah und fern kamen in die Gegend und brachten Waren, Geschichten und Neuigkeiten aus fremden Ländern mit.\n\nFür die Burgherren selbst waren Reisen eine Möglichkeit, andere Adelshäuser kennenzulernen, Bündnisse zu schließen und fremde Länder zu entdecken.\n\nUnsere Reiseliste ist inzwischen ebenfalls ein kleines Stück gewachsen – und einige europäische Hauptstädte haben wir bereits gemeinsam erkundet.",
-	question:"In welchem Land waren wir noch nicht zusammen in der Landeshauptstadt?",
-	anser:["Spanien","Slowenien","Slowakei","Schottland"],
-	correct: 0
-},
-{
-	title: "🎭 Frage 8 – Unterhaltung am Hof",
-	context:"Wenn auf einer Burg ein Fest gefeiert wurde, durfte die Unterhaltung natürlich nicht fehlen. Musiker, Schauspieler und Gaukler sorgten dafür, dass die Gäste einen besonderen Abend erlebten.\n\nKonzerte, Shows und Comedy haben auch unsere gemeinsame Geschichte um einige besondere Abende bereichert. Manche davon waren erste gemeinsame Erlebnisse, andere haben wir bereits vor unserer Beziehung schon einmal erlebt.",
-	question:"Wo war Carsten nicht zum ersten Mal zusammen mit Martina?",
-	anser:["Pink Konzert","Let's Dance Tour","Die Ärzte Konzert","The Nogoodniks"],
-	correct: 2
-},
-{
-	title: "🎂 Frage 9 – Die Festtafel",
-	context:"Zu einem großen Burgfest gehörte natürlich auch eine prächtige Festtafel. Je größer und wichtiger das Fest, desto beeindruckender durfte auch das Essen sein.\n\nFür den krönenden Abschluss sorgte der Hofkonditor. Mit viel Geschick entstanden kunstvolle Torten und Figuren, die fast zu schade zum Anschneiden waren.\n\nEin moderner Hofkonditor hat inzwischen ebenfalls so manche Figur aus Tortenmasse entstehen lassen.",
-	question:"Welche Tortendeko hat Carsten noch nicht erstellt?",
-	anser:["Pinguin","Hase","Igel","Panda"],
-	correct: 2
-},
-{
-	title: "🏃 Frage 10 – Der Wettlauf des Burgherrn",
-	context:"Auch ein Burgherr musste sich gelegentlich körperlich ertüchtigen. Bei Jagden, Wettkämpfen oder Turnieren konnte er seine Ausdauer und Geschicklichkeit unter Beweis stellen.\n\nHeute heißt die Herausforderung nicht mehr Ritterturnier, sondern Halbmarathon. Und statt Fanfaren und Trompeten wartet am Streckenrand jemand ganz Besonderes, um den Läufer anzufeuern.",
-	question:"In welcher Stadt hat Martina Carsten noch nicht beim Halbmarathon laufen zugejubelt",
-	anser:["Unteruhldingen","Bad Waldsee","Stuttgart","Bregenz"],
-	correct: 3
-},
-{
-	title: "💃 Frage 11 – Das große Tanzturnier",
-	context:"Tanz war auf Festen und an den Höfen des Adels ein wichtiger Bestandteil der Unterhaltung. Wer besonders gut tanzen konnte, genoss Anerkennung und Bewunderung.\n\nJahrhunderte später ist das Prinzip erstaunlich ähnlich geblieben: Bei „Let's Dance“ kämpfen prominente Teilnehmer gemeinsam mit ihren Tanzpartnern um den Sieg und die Gunst des Publikums.",
-	question:"Wer hat Let's Dance nie gewonnen?",
-	anser:["Philipp Boy","Gabriel Kelly","Diego Poth","Anna-Carina Woitschack"],
-	correct: 0
-},
-{
-	title: "💌 Frage 12 – Die drei wichtigsten Worte",
-	context:"Auf einer Burg konnten viele Dinge von großer Bedeutung sein: ein gewonnenes Turnier, eine geschlossene Ehe, ein Bündnis zwischen zwei Adelshäusern oder ein Versprechen für die Zukunft.\n\nDoch für eine ganz persönliche Geschichte braucht es manchmal keine große Zeremonie und kein prunkvolles Fest.\n\nManchmal reichen drei Worte. Es gibt einen ganz besonderen Moment unserer Geschichte, den wir mit einem beeindruckenden Sternenhimmel verbinden. Das erste Mal „Ich liebe dich“.",
-	question:"Welchen Comedian haben wir uns davor angesehen?",
-	anser:["Martina Schwarzmann","Uli Böttcher","Lisa Eckhart","Eva Eiselt"],
-	correct: 1
-}
-];
-
-// Login Texte laden
-document.getElementById("login").style.display="block";
-document.getElementById("loginTitle").innerHTML = login.title;
-document.getElementById("loginText").innerHTML = login.txt;
-
-function showLogin(){
-	let code=document.getElementById("code").value;
-	if(code==="01.10.1991"){
-		document.getElementById("login").style.display="none";
-		document.getElementById("intro").style.display="block";
-		document.getElementById("introTitle").innerHTML = intro.title;
-        document.getElementById("introText").innerHTML = intro.txt;
-	}
-	else{
-		alert("Falscher Code ❤️");
-	}
-}
-
-function startQuiz(){
-    document.getElementById("intro").style.display = "none";
+function showLogin() {
+    login.style.display = "none";
     document.getElementById("quiz").style.display = "block";
-    updateLetters();
     showQuestion();
 }
 
-function showQuestion(){
-	let q=questions[current];
-	// Überschrift aus der aktuellen Frage laden
-    document.getElementById("questionTitle").innerHTML = q.title;
-	document.getElementById("questionContext").innerHTML = q.context.replace(/\n/g, "<br>");
-	document.getElementById("questionText").innerHTML = q.question.replace(/\n/g, "<br>");
-	let box=document.getElementById("questionAnswers");
-	box.innerHTML="";
-    q.anser.forEach((answer, index) => {
-        let btn = document.createElement("button");
-        btn.className = "answer";
-        btn.innerHTML = answer;
-        btn.onclick = function () {
-            // Alle Buttons deaktivieren
-            document.querySelectorAll(".answer").forEach(b => b.disabled = true);
-			answeredQuestions[current] = true;
-			if(index===q.correct){
-				btn.style.background="green";
-				score++;
-				questionResults[current]=true;
-			}else{
-				btn.style.background="red";
-				questionResults[current]=false;
-			}
-            // Nach xx Sekunden zur nächsten Frage
-            setTimeout(() => {
-				updateSolution();
-                next();
-            }, 1000);
-        };
-        box.appendChild(btn);
+function showQuestion() {
+    const question = questions[current];
+    const box = document.getElementById("questionAnswers");
+    document.getElementById("questionTitle").textContent = question.title;
+    document.getElementById("questionContext").textContent = "";
+    document.getElementById("questionText").innerHTML = question.question.replace(/\n/g, "<br>");
+    box.innerHTML = "";
+
+    if (question.type === "selection") {
+        question.answers.forEach((answer) => {
+            const button = document.createElement("button");
+            button.className = "answer";
+            button.textContent = answer;
+            button.onclick = () => submitAnswer(answer, button);
+            box.appendChild(button);
+        });
+    } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = "Antwort eingeben";
+        input.setAttribute("aria-label", "Antwort eingeben");
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = "Antwort prüfen";
+        button.onclick = () => submitAnswer(input.value);
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") button.click();
+        });
+        box.append(input, button);
+    }
+
+    document.getElementById("bar").style.width = `${((current + 1) / questions.length) * 100}%`;
+}
+
+function normalizeAnswer(answer, type) {
+    const normalized = answer.trim().toLocaleLowerCase("de");
+    return type === "number" ? normalized.replace(/[.,\s]/g, "") : normalized;
+}
+
+function submitAnswer(answer, selectedButton) {
+    const question = questions[current];
+    const normalizedAnswer = normalizeAnswer(answer, question.type);
+    if (!normalizedAnswer) return;
+
+    const isCorrect = question.solutions.some(
+        (solution) => normalizeAnswer(solution, question.type) === normalizedAnswer
+    );
+    const box = document.getElementById("questionAnswers");
+
+    box.querySelectorAll("button, input").forEach((control) => {
+        control.disabled = true;
     });
-	document.getElementById("bar").style.width = (((current + 1) / questions.length) * 100) + "%";
-}
 
-function updateSolution(){
-    for(let i=0;i<6;i++){
-        let first=i*2;
-        let second=first+1;
-        if(questionResults[first] || questionResults[second]){
-            unlockedLetters[i]=true;
-		}
-    }
-    updateLetters();
-
-}
-
-function updateLetters() {
-    const div = document.getElementById("letters");
-    div.innerHTML = "";
-    for (let i = 0; i < solution.length; i++) {
-        let d = document.createElement("div");
-        d.className = "letter";
-        let first = i * 2;
-        let second = first + 1;
-        const firstAnswered = answeredQuestions[first];
-        const secondAnswered = answeredQuestions[second];
-        const firstCorrect = questionResults[first];
-        const secondCorrect = questionResults[second];
-        // Erst auswerten, wenn beide Fragen beantwortet wurden
-        if (firstAnswered && secondAnswered) {
-            if (firstCorrect || secondCorrect) {
-                d.classList.add("unlocked");
-                d.textContent = solution[i];
-            } else {
-                d.classList.add("locked");
-                d.textContent = "-";
-            }
-        } else {
-            // Mindestens eine Frage ist noch offen
-            d.classList.add("locked");
-            d.textContent = "?";
+    if (selectedButton) {
+        selectedButton.style.background = isCorrect ? "green" : "red";
+        if (!isCorrect) {
+            box.querySelectorAll(".answer").forEach((button) => {
+                if (question.solutions.includes(button.textContent)) {
+                    button.style.background = "green";
+                }
+            });
         }
-        div.appendChild(d);
     }
+
+    if (isCorrect) score++;
+
+    const feedback = document.createElement("div");
+    const answerFeedback = isCorrect
+        ? "Richtig!"
+        : `Nicht ganz. Richtige Antwort: ${question.solutions.join(" oder ")}`;
+    feedback.innerHTML = `<p><strong>${answerFeedback}</strong></p><p>${question.explanation.replace(/\n/g, "<br>")}</p>`;
+    box.appendChild(feedback);
+
+    const nextButton = document.createElement("button");
+    nextButton.textContent = current === questions.length - 1 ? "Ergebnis anzeigen" : "Weiter";
+    nextButton.onclick = next;
+    box.appendChild(nextButton);
 }
 
-function next(){
-	current++;
-	// Nach Frage 6 kommt die Zusatzseite
-    if(current === 6){
-        showMiddle();
-    }
-    // Nach Frage 12 ist Schluss
-     else if(current >= questions.length){
+function next() {
+    current++;
+    if (current >= questions.length) {
         finish();
+    } else {
+        showQuestion();
     }
-	else{
-		showQuestion();
-	}
 }
 
-function showMiddle(){
-	document.getElementById("quiz").style.display = "none";
-    document.getElementById("middle").style.display = "block";
-    document.getElementById("middleTitle").innerHTML = middle.title;
-    document.getElementById("middleText").innerHTML = middle.txt;
-}
-
-function continueQuiz(){
-    document.getElementById("middle").style.display = "none";
-    document.getElementById("quiz").style.display = "block";
-    showQuestion();
-}
-
-function finish(){
-	document.getElementById("quiz").style.display="none";
-	document.getElementById("result").style.display="block";
-	const solutionText = unlockedLetters
-        .map((u, i) => u ? solution[i] : "-")
-        .join(" ");
-	document.getElementById("resultTitle").innerHTML = resultText(score, questions.length, solutionText).title;
-    document.getElementById("resultText").innerHTML = resultText(score, questions.length, solutionText).txt;
+function finish() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("resultTitle").textContent = "Quiz abgeschlossen";
+    document.getElementById("resultText").innerHTML = `<p>Du hast <strong>${score} von ${questions.length} Fragen</strong> richtig beantwortet.</p>`;
 }
