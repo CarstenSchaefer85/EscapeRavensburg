@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-labelledby="title desc">
+  <title id="title">Waage 2: Kreis ist gleich Dreieck und Fuenfeck</title>
+  <desc id="desc">Eine waagerechte Balkenwaage. Links liegt ein roter Kreis, rechts ein gruenes Dreieck und ein gelbes Fuenfeck.</desc>
+  <rect width="360" height="190" fill="#f7f8f6" rx="8"/>
+  <path d="M180 48 L180 157 M135 168 H225 M145 157 H215" fill="none" stroke="#34434a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 44 H302" fill="none" stroke="#34434a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M100 48 V113 M84 48 V113 M260 48 V113 M276 48 V113" fill="none" stroke="#66757b" stroke-width="3"/>
+  <path d="M56 116 H128 L119 134 Q92 146 65 134 Z M232 116 H304 L295 134 Q268 146 241 134 Z" fill="#e6eceb" stroke="#34434a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="92" cy="106" r="10" fill="#e76f51" stroke="#263238" stroke-width="2"/>
+  <path d="M242 116 L252 94 L262 116 Z" fill="#2a9d8f" stroke="#263238" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M280 93 L292 101 L288 116 H272 L268 101 Z" fill="#e9c46a" stroke="#263238" stroke-width="2" stroke-linejoin="round"/>
+</svg>

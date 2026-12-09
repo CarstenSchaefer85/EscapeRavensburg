@@ -19,13 +19,21 @@ A=10000; B=8000; C=6000; D=4000`
     {
         title: "Frage 2: Sparkasse Ravensburg / Waagehaus",
         type: "selection",
-        question: `Auf einer gewöhnlichen Balkenwaage sind folgende Gegenstände im Gleichgewicht:
-TODO: Beschreibung als Bilder
-- Quadrat mit Kreis und zwei Dreieck
-- Kreis mit Dreieck und Fünfeck
-- Quadrat mit zwei Fünfecken
-Bei welchen Gegenständen ist die Balkenwaage ebenfalls in der Waage?`,
+        question: `Auf den folgenden Waagen befinden sich jeweils Gegenstände im Gleichgewicht.
+    Welche Kombination aus Gegenständen ist ebenfalls im Gleichgewicht?`,
+        illustrations: [
+            { src: "waage-1.svg", alt: "Waage mit einem Quadrat links und einem Kreis sowie zwei Dreiecken rechts" },
+            { src: "waage-2.svg", alt: "Waage mit einem Kreis links und einem Dreieck sowie einem Fünfeck rechts" },
+            { src: "waage-3.svg", alt: "Waage mit einem Quadrat links und zwei Fünfecken rechts" }
+        ],
         answers: ["Kreis und drei Dreiecke","Quadrat und drei Dreiecke","Fünfeck und drei Dreiecke","Quadrat und drei Kreise"],
+        answers: ["Kreis und drei Dreiecke","Quadrat und drei Dreiecke","Fünfeck und drei Dreiecke","Quadrat und drei Kreise"],
+        answerIllustrations: [
+            { src: "waage-antwort-1.svg", alt: "Kreis auf der linken Schale gegen drei Dreiecke auf der rechten Schale" },
+            { src: "waage-antwort-2.svg", alt: "Quadrat auf der linken Schale gegen drei Dreiecke auf der rechten Schale" },
+            { src: "waage-antwort-3.svg", alt: "Fünfeck auf der linken Schale gegen drei Dreiecke auf der rechten Schale" },
+            { src: "waage-antwort-4.svg", alt: "Quadrat auf der linken Schale gegen drei Kreise auf der rechten Schale" }
+        ],
         solutions: ["Fünfeck und drei Dreiecke"],
         explanation: `Aus der Frage ergeben sich folgende Gleichungen:
 (1) Q  = K+2D   (Quadrat mit Kreis und zwei Dreieck)
@@ -81,7 +89,7 @@ Ein Kunstwerk des Bildhauers Peter Lenk erinnert heute in der Bachstraße an die
 Welche Personengruppen werden in der Skulptur Ravensburger Kindermarkt (Schwabenkinder) von Peter Lenk dargestellt?`,
         answers: ["Schwabenkinder, Mönche und Adelige", "Schwabenkinder, Lehrer und Stadtwächter", "Schwabenkinder, Bauern und Viehhändler", "Schwabenkinder, Kaufleute und Fabrikarbeiter"],
         solutions: ["Schwabenkinder, Bauern und Viehhändler"],
-        explanation: `Bild XY`,
+        explanation: ``,
         explanationImage: "IMG_Schwabenkinder.jpg"
     },
     {
@@ -116,30 +124,21 @@ In welchem Jahr wurde das Seelenhaus von Fridrich Holbain gestiftet?
         answers: [],
         solutions: ["1408"],
         explanation: `Auf der Hinweisstafel an der Südseite des Seelenhauses steht:
-„Im Jahr 1408 nach Christi Geburt wurde dieses Haus von Fridrich Holbain begonnen und gestiftet.
-Im Jahr 1410 nach Christi Geburt starb Fridrich Holbain, der Stifter dieses Hauses, am Festtag der heiligen Apostel Peter und Paul.
-Betet zu Gott für ihn, dass er ihm gnädig sei. Amen.
-Renoviert im Jahr 1933, restauriert im Jahr 1934.“`
+„Im Jahr 1408 nach Christi Geburt wurde dieses Haus von Fridrich Holbain begonnen und gestiftet. Im Jahr 1410 nach Christi Geburt starb Fridrich Holbain, der Stifter dieses Hauses, am Festtag der heiligen Apostel Peter und Paul. Betet zu Gott für ihn, dass er ihm gnädig sei. Amen. Renoviert im Jahr 1933, restauriert im Jahr 1934.“`,
+        explanationImage: "IMG_Seelenhaus.jpg"
     },
     {
         title: "Frage 9: Ravensburger Puzzel",
-        type: "number",
+        type: "selection",
         question: `Ravensburg ist bekannt als die Stadt der Puzzle. Ein besonderes Puzzle hat genauso viele Innenteile wie Randteile. Wie viele Teile hat dieses besondere Puzzle?
 (Hinweis: Es gibt zwei Lösungen. Hier ist aber nur nach einer der beiden gesucht.)`,
-        answers: [],
-        solutions: ["48", "60"],
-        explanation: `Seien n und m die Längen der Puzzleseiten. Für n, m>=2 gilt:
-Anzahl der Innenteile = (n-2)(m-2)
-Anzahl der Randteile  = 2n+2m-4
-Gleichsetzen und umformulieren liefert
-(n-4)(m-4) = 8
-Die möglichen Faktorisierungen von 8 sind:
-8 = 1x8: n=5, m=12
-8 = 2x4: n=6, m=8
-8 = 4x2: n=8, m=6
-8 = 8x1: n=12, m=5
-Es gibt also nur zwei Puzzles mit gleich vielen Innen- wie Außenteilen: 12x5 und 8x6.
-Diese Puzzel haben 60 bzw. 48 Teile.`
+        answers: ["35", "40", "48", "55", ],
+        solutions: ["48"],
+        explanation: `Ein Puzzel mit 35 Teilen hat 5x7 Teile, also 15 Innenteile und 20 Randteile.
+        Ein Puzzel mit 40 Teilen hat 5x8 Teile, also 18 Innenteile und 22 Randteile.
+        Ein Puzzel mit 48 Teilen hat 6x8 Teile, also 24 Innenteile und 24 Randteile.
+        Ein Puzzel mit 55 Teilen hat 5x11 Teile, also 27 Innenteile und 28 Randteile.
+        Hinweis: Ein Puzzel mit 60 Teilen hat 6x10 Teile und damit mit 32 auch gleich vielen Innenteilen und Randteilen.`
     },
     {
         title: "Frage 10: Ratsstube",
@@ -160,7 +159,8 @@ Also kommt es insgesamt zu 12+8+4=24 mal zu einem Handschlag.`
         question: `Wie viele Fenster hat die Bücherei auf der Seite die zum Rathaus zeigt?`,
         answers: [],
         solutions: ["15"],
-        explanation: `Bild XY`
+        explanation: `Die Bücherei hat auf der Seite, die zum Rathaus zeigt, insgesamt 15 Fenster.`,
+        explanationImage: "IMG_Kornhaus.jpg"
     },
     {
         title: "Frage 12: Humpis Quartier",
@@ -169,14 +169,14 @@ Also kommt es insgesamt zu 12+8+4=24 mal zu einem Handschlag.`
 Um 1380 schlossen sie sich mit anderen Familien zur Großen Ravensburger Handelsgesellschaft zusammen.
 Diese Gesellschaft betrieb Handel mit Tüchern und Stoffen bis nach Spanien und Italien und war damit eine der größten deutschen Handelsgesellschaften dieser Zeit.
 Die Humpis waren dabei die bedeutendsten Mitglieder und prägten die Geschichte der Reichsstadt Ravensburg nachhaltig.
-Welches Wappentier repräsentiert die Familie Humpis und dient als Maskottchen des Museums?
-(Kontrollieren, dass das Wappen außen hängt)`,
+Welches Wappentier repräsentiert die Familie Humpis und dient als Maskottchen des Museums?`,
         answers: ["Löwe", "Windhund", "Adler", "Bär"],
         solutions: ["Windhund"],
         explanation: `Der Name Humpis leitet sich vom mittelhochdeutschen Huntpize ab, was so viel wie Hundebiss bedeutet.
 Im Familienwappen der Humpis sind drei Windhunde abgebildet – ein Symbol für Adel, Schnelligkeit und Durchsetzungsvermögen.
 Diese edlen Jagdhunde galten im Mittelalter als Ausdruck noblen Selbstbewusstseins.
-Der Windhund ist daher nicht nur ein Wappentier, sondern auch das Maskottchen des Museums Humpis-Quartier in Ravensburg.`
+Der Windhund ist daher nicht nur ein Wappentier, sondern auch das Maskottchen des Museums Humpis-Quartier in Ravensburg.
+TODO: Bild des Wappens der Familie Humpis`
     },
     {
         title: "Frage 13: Ravensburger Heimatlied",
@@ -184,7 +184,8 @@ Der Windhund ist daher nicht nur ein Wappentier, sondern auch das Maskottchen de
         question: `Welches Wort kommt im Ravensburger Heimatlied am häufigsten vor?`,
         answers: ["Ravensburg", "Stadt", "tausendmal", "Schussental"],
         solutions: ["tausendmal"],
-        explanation: `Bild XY mit Zählung der Wörter`
+        explanation: `Das Wort "tausendmal" kommt im Ravensburger Heimatlied insgesamt 4 mal vor, während "Ravensburg" und "Schussental" jeweils nur 3 mal vorkommen. Das Wort "Stadt" kommt nur 1 mal vor. Daher ist die richtige Antwort: "tausendmal".`,
+        explanationImage: "IMG_Heimatlied_Markiert.jpg"
     },
     {
         title: "Frage 14: Mehlsack",
@@ -211,12 +212,8 @@ Sein jüngerer Bruder, Ritter Eberhart der Rote, der zum ersten Mal bei dem Turn
 Auf welchem Platz genau war Eberhart?`,
         answers: [],
         solutions: ["8"],
-        explanation: `Sei n die Anzahl der Teilnehmer. Teilnehmer n tritt gegen (n-1) Konkurrenten an; Teilnehmer (n-1) gegen (n-2) Konkurrenten (den Waffengang gegen Teilnehmer n haben wir bei diesem schon mitgezählt), Teilnehmer (n-2) gegen (n-3) Konkurrenten, usw. Insgesamt gibt es also
-(n-1)+(n-2)+(n-3)+...+2+1 = n(n-1)/2 = 36
-n(n-1)/2 = 36
-n2-n-72 = 0
-n = 1/2+sqrt(1/4+72) = 9
-Es nehmen also genau 9 Ritter an dem Turnier teil; Ritter Eberhart wurde also Achter.`
+        explanation: `Bei einem Turnier mit zwei Teilnehmern gibt es genau einen Waffengang. Bei drei Teilnehmern gibt es drei Waffengänge, bei vier Teilnehmern sechs Waffengänge, bei fünf Teilnehmern zehn Waffengänge, bei sechs Teilnehmern 15 Waffengänge, bei sieben Teilnehmern 21 Waffengänge, bei acht Teilnehmern 28 Waffengänge und bei neun Teilnehmern 36 Waffengänge.
+Also nahmen genau 9 Ritter an dem Turnier teil und Ritter Eberhart wurde Achter.`
     }
 ];
 
@@ -239,16 +236,46 @@ function showLogin() {
 function showQuestion() {
     const question = questions[current];
     const box = document.getElementById("questionAnswers");
+    box.classList.toggle("answer-grid", Boolean(question.answerIllustrations));
     document.getElementById("questionTitle").textContent = question.title;
     document.getElementById("questionContext").textContent = "";
     document.getElementById("questionText").innerHTML = question.question.replace(/\n/g, "<br>");
+    const illustrationContainer = document.getElementById("questionIllustrations");
+    illustrationContainer.innerHTML = "";
+    illustrationContainer.hidden = !question.illustrations;
+    if (question.illustrations) {
+        question.illustrations.forEach((illustration, index) => {
+            const figure = document.createElement("figure");
+            figure.className = "question-illustration";
+            const caption = document.createElement("figcaption");
+            caption.textContent = `Waage ${index + 1}`;
+            const image = document.createElement("img");
+            image.src = illustration.src;
+            image.alt = illustration.alt;
+            figure.append(caption, image);
+            illustrationContainer.appendChild(figure);
+        });
+    }
     box.innerHTML = "";
 
     if (question.type === "selection") {
-        question.answers.forEach((answer) => {
+        question.answers.forEach((answer, index) => {
             const button = document.createElement("button");
             button.className = "answer";
-            button.textContent = answer;
+            const label = document.createElement("span");
+            label.className = "answer-label";
+            label.textContent = answer;
+            button.appendChild(label);
+
+            const illustration = question.answerIllustrations?.[index];
+            if (illustration) {
+                const image = document.createElement("img");
+                image.className = "answer-illustration";
+                image.src = illustration.src;
+                image.alt = illustration.alt;
+                button.appendChild(image);
+            }
+
             button.onclick = () => submitAnswer(answer, button);
             box.appendChild(button);
         });
