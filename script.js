@@ -27,7 +27,6 @@ A=10000; B=8000; C=6000; D=4000`
             { src: "waage-3.svg", alt: "Waage mit einem Quadrat links und zwei Fünfecken rechts" }
         ],
         answers: ["Kreis und drei Dreiecke","Quadrat und drei Dreiecke","Fünfeck und drei Dreiecke","Quadrat und drei Kreise"],
-        answers: ["Kreis und drei Dreiecke","Quadrat und drei Dreiecke","Fünfeck und drei Dreiecke","Quadrat und drei Kreise"],
         answerIllustrations: [
             { src: "waage-antwort-1.svg", alt: "Kreis auf der linken Schale gegen drei Dreiecke auf der rechten Schale" },
             { src: "waage-antwort-2.svg", alt: "Quadrat auf der linken Schale gegen drei Dreiecke auf der rechten Schale" },
@@ -356,6 +355,7 @@ function next() {
         finish();
     } else {
         showQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 }
 
