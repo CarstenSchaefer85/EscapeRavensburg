@@ -2,7 +2,7 @@ const questions = [
     {
         title: "Frage 1: Rathaus und Oberbürgermeisterwahl",
         type: "selection",
-        question: `Alle 8 Jahre wird in Ravensburg der Oberbürgermeister gewählt. Bei der letzten Wahl verteilten sich 28.000 gültige Stimmen auf vier Kanditaten. Der Sieger konnte schließlich 2.000, 4.000 und 6.000 Stimmen mehr auf sich vereinigen als seine drei Konkurrenten.
+        question: `Alle 8 Jahre wird in Ravensburg der Oberbürgermeister gewählt. Bei der letzten Wahl verteilten sich 28.000 gültige Stimmen auf vier Kanditaten. Der Sieger konnte schließlich 2.000, 4.000 bzw. 6.000 Stimmen mehr auf sich vereinigen als seine drei Konkurrenten.
 Wie viele Stimmen hat der neue Oberbürgermeister erhalten?`,
         answers: ["6000", "8000", "10000", "12000"],
         solutions: ["10000"],
@@ -18,21 +18,25 @@ A=10000; B=8000; C=6000; D=4000`
     },
     {
         title: "Frage 2: Sparkasse Ravensburg / Waagehaus",
-        type: "number",
+        type: "selection",
         question: `Auf einer gewöhnlichen Balkenwaage sind folgende Gegenstände im Gleichgewicht:
 TODO: Beschreibung als Bilder
 - Quadrat mit Kreis und zwei Dreieck
 - Kreis mit Dreieck und Fünfeck
 - Quadrat mit zwei Fünfecken
-Wie viele Dreiecke wiegt ein Fünfeck?`,
-        answers: [],
-        solutions: ["3"],
+Bei welchen Gegenständen ist die Balkenwaage ebenfalls in der Waage?`,
+        answers: ["Kreis und drei Dreiecke","Quadrat und drei Dreiecke","Fünfeck und drei Dreiecke","Quadrat und drei Kreise"],
+        solutions: ["Fünfeck und drei Dreiecke"],
         explanation: `Aus der Frage ergeben sich folgende Gleichungen:
 (1) Q  = K+2D   (Quadrat mit Kreis und zwei Dreieck)
 (2) K  = D+F    (Kreis mit Dreieck und Fünfeck)
 (3) Q = 2F      (Quadrat mit zwei Fünfecken)
 Nach ineinander einsetzen und umformen ergibt sich:
-2F = Q = K+2D = 3D+F  → F = 3D`
+2F = Q = K+2D = 3D+F  
+→ F = 3D,
+→ K = 4D,
+→ Q = 6D,
+→ 2Q = 3K`
     },
     {
         title: "Frage 3: Hexenhammer",
@@ -44,7 +48,8 @@ Sie stehen nun auf dem Holzmarkt. Finden Sie in der näheren Umgebung einen Hinw
 (Hinweis: Beschränken Sie sich auf die historischen Gebäude.)`,
         answers: ["Grüner Turm", "Frauentor", "Bauhütte", "Untere Mang"],
         solutions: ["Grüner Turm"],
-        explanation: `Siehe Hinweistafel am Grünen Turm: Vom Mittelalter bis 1942 wurde der Turm als Gefängnis genutzt.`
+        explanation: `Siehe Hinweistafel am Grünen Turm: Vom Mittelalter bis 1942 wurde der Turm als Gefängnis genutzt.
+        TODO: Bild der Hinweistafel`
     },
     {
         title: "Frage 4: Zehntscheuer – Peter Pux",
@@ -65,7 +70,8 @@ Anzahl der Gäste gesamt = (A-AB)+(B-AB)+AB+C = (140-70)+(100-70)+70+10 = 180`
         question: `An welches schicksalhaftes Jahr erinnert ein Denkmal bei der Sankt Jodok Kirche?`,
         answers: ["1929", "1943", "1956", "1978"],
         solutions: ["1943"],
-        explanation: `Die Gedenktafel vor der Jodok Kirche erinnert an die 29 Ravensburger, die am 13.03.1943 in das Konzentrationslager Ausschwitz-Birkenau deportiert und in den Jahren 1943 und 1944 ermordet wurden.`
+        explanation: `Die Gedenktafel vor der Jodok Kirche erinnert an die 29 Ravensburger, die am 13.03.1943 in das Konzentrationslager Ausschwitz-Birkenau deportiert und in den Jahren 1943 und 1944 ermordet wurden.`,
+        explanationImage: "IMG_Jodok_Kirche.jpg"
     },
     {
         title: "Frage 6: Schwabenkinder",
@@ -75,7 +81,8 @@ Ein Kunstwerk des Bildhauers Peter Lenk erinnert heute in der Bachstraße an die
 Welche Personengruppen werden in der Skulptur Ravensburger Kindermarkt (Schwabenkinder) von Peter Lenk dargestellt?`,
         answers: ["Schwabenkinder, Mönche und Adelige", "Schwabenkinder, Lehrer und Stadtwächter", "Schwabenkinder, Bauern und Viehhändler", "Schwabenkinder, Kaufleute und Fabrikarbeiter"],
         solutions: ["Schwabenkinder, Bauern und Viehhändler"],
-        explanation: `Bild XY`
+        explanation: `Bild XY`,
+        explanationImage: "IMG_Schwabenkinder.jpg"
     },
     {
         title: "Frage 7: Bachstraße - GPS Kontrollpunkt",
@@ -300,6 +307,14 @@ function submitAnswer(answer, selectedButton) {
         ? "Richtig!"
         : `Nicht ganz. Richtige Antwort: ${question.solutions.join(" oder ")}`;
     feedback.innerHTML = `<p><strong>${answerFeedback}</strong></p><p>${question.explanation.replace(/\n/g, "<br>")}</p>`;
+    if (question.explanationImage) {
+        const image = document.createElement("img");
+        image.className = "explanation-image";
+        image.src = question.explanationImage;
+        image.alt = "Hinweisbild zur Erklärung";
+        image.loading = "lazy";
+        feedback.appendChild(image);
+    }
     box.appendChild(feedback);
 
     const nextButton = document.createElement("button");
