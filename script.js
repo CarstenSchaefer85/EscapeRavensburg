@@ -1,26 +1,53 @@
 const questions = [
     {
         title: "Frage 1: Rathaus und Oberbürgermeisterwahl",
+        intro: `Ihr steht vor dem roten Rathaus von Ravensburg. 
+        Ihr klopfte an die Tür und nach einer Weile öffnet euch in der Kleidung des beginnendes 19. Jahrhunderts.
+       „Willkommen in Ravensburg! Ich bin Johann Jakob Merkel und gehöre zu den Bürgermeistern dieser Stadt.
+In Ravensburg teilen sich traditionell ein katholischer und ein evangelischer Bürgermeister die Verantwortung. 
+Damit soll sichergestellt werden, dass beide Konfessionen in der Stadtregierung vertreten sind.
+Heute bin ich an der Reihe, euch zu empfangen. 
+Mein katholischer Amtskollege Joseph Emanuel von Ortlieb übernimmt nächsten Monat die Amtsgeschäfte.
+Doch bevor ich euch mehr über unsere Stadt erzähle, habe ich eine kleine Rechenaufgabe für euch.“
+       `,
         type: "selection",
-        question: `Alle 8 Jahre wird in Ravensburg der Oberbürgermeister gewählt. Bei der letzten Wahl verteilten sich 28.000 gültige Stimmen auf vier Kanditaten. Der Sieger konnte schließlich 2.000, 4.000 bzw. 6.000 Stimmen mehr auf sich vereinigen als seine drei Konkurrenten.
-Wie viele Stimmen hat der neue Oberbürgermeister erhalten?`,
-        answers: ["6000", "8000", "10000", "12000"],
-        solutions: ["10000"],
+        question: `
+"Wir stehen grade vor der Herausvorderung die Marienplatz neu zu gestalten. 
+Die Bürger haben über vier verschiedene Konzepte abgestimmt.
+Insgesamt haben 2.800 Bürger abgestimmt.
+Der Vorschlag mit den meisten Stimmen liegt 200 Stimmen vor dem zweitplatzierten, 400 Stimmen vor dem drittplatzierten und 600 Stimmen vor dem viertplatzierten Vorschlag.
+Wie viele Stimmen hat der Vorschlag mit den meisten Stimmen erhalten?“, will Johann Jakob Merkel von euch wissen.
+`,
+        answers: ["600", "800", "1000", "1200"],
+        solutions: ["1000"],
         explanation: `Es gab vier OB Kanditanten A, B, C, und D. A hat die Wahl gewonnen.
-(1) A+B+C+D = 28000 (Es wurden 28.000 Stimmen für alle Kandidaten abgegeben)
-(2) A = B+2000 (Kandidat A hat 2000 Stimmen mehr geholt wir Kandidat B)
-(3) A = C+4000 (Kandidat A hat 4000 Stimmen mehr geholt wir Kandidat C)
-(4) A = D+6000 (Kandidat A hat 6000 Stimmen mehr geholt wir Kandidat D)
+(1) A+B+C+D = 2800 (Es wurden 2800 Stimmen für alle Kandidaten abgegeben)
+(2) A = B+200 (Kandidat A hat 200 Stimmen mehr geholt wir Kandidat B)
+(3) A = C+400 (Kandidat A hat 400 Stimmen mehr geholt wir Kandidat C)
+(4) A = D+600 (Kandidat A hat 600 Stimmen mehr geholt wir Kandidat D)
 Nun setzt man die Gleichungen (2)-(4) in Gleichung (1) ein:
-A+(A-2000)+(A-4000)+(A-6000)=28000
+A+(A-200)+(A-400)+(A-600)=2800
 Die Kandiaten haben folgende Anzahl an Stimmen erhalten:
-A=10000; B=8000; C=6000; D=4000`
+A=1000; B=800; C=600; D=400`
     },
     {
         title: "Frage 2: Sparkasse Ravensburg / Waagehaus",
+        intro: `
+        Am Waagehaus erspät ihr einen Mann in edler Kleidung. 
+        Es ist der Fernhändler Hans Humpis, welcher im 15. Jahrhundert lebte 
+        und als Kauftmann zum Erfolg der Ravensburger Handelsgesellschaft, 
+        die rund 150 Jahre von etwa 1380 bis zu ihrer Auflösung 1530 
+        zu den erfolgreichsten europäischen Großhandelsunternehmen des Spätmittelalters, beitrug.
+        Er preist euch die feinsten Stoffe und Tücher an, die er aus Italien und Spanien mitgebracht hat.
+        Ihr entdeckt drei Balkenwaagen, die jeweils im Gleichgewicht sind.
+        Auf jeder Balkenwaage liegen unterschiedliche Gegenstände, die jeweils ein bestimmtes Gewicht haben.
+        Hans Humpis erklärt euch, dass verlässliche Gewichte für den Handel von großer Bedeutung waren.
+        `,
         type: "selection",
-        question: `Auf den folgenden Waagen befinden sich jeweils Gegenstände im Gleichgewicht.
-    Welche Kombination aus Gegenständen ist ebenfalls im Gleichgewicht?`,
+        question: `
+        Er bietet euch ein Stück seines Verkauftsschlagers oberschwäbischer Leinwand an,
+        wenn ihr ihm eine weitere Kombination von Gegenständen nennen könnt, die im Gleichgewicht sind.
+        `,
         illustrations: [
             { src: "waage-1.svg", alt: "Waage mit einem Quadrat links und einem Kreis sowie zwei Dreiecken rechts" },
             { src: "waage-2.svg", alt: "Waage mit einem Kreis links und einem Dreieck sowie einem Fünfeck rechts" },
@@ -47,22 +74,46 @@ Nach ineinander einsetzen und umformen ergibt sich:
     },
     {
         title: "Frage 3: Hexenhammer",
+        intro: `
+Am Holzmarkt begegnet ihr einem Mann in einer dunklen Mönchskutte. 
+Unter seinem Arm trägt er ein auffälliges Buch mit dem Titel Malleus Maleficarum, besser bekannt als Hexenhammer.
+Der Mann tritt auf euch zu und stellt sich vor:
+"Ich bin Heinrich Kramer, der päpstliche Inquisitor, und überprüfe, ob in dieser Stadt Hexen ihr Unwesen treiben.
+Die beiden Frauen Agnes Bader und Anna Mindelheimer wurden von mir verhaftet und verhört." 
+        `,
         type: "selection",
-        question: `Im Jahr 1484 leitete der päpstliche Inquisitor Heinrich Kramer in Ravensburg eine der ersten systematischen Hexenverfolgungen in Deutschland. Auf seinen Aufruf hin wurden sechs Frauen verhaftet und unter Folter befragt – ihnen wurde unter anderem vorgeworfen, Hagelunwetter und Überschwemmungen herbeigezaubert zu haben. Zwei der Frauen – Agnes Bader und Anna Mindelheimer – gestanden den Teufelspakt und wurden vor dem Stadtgericht zum Tod auf dem Scheiterhaufen verurteilt.
-Diese Ravensburger Prozesse markierten den Auftakt zu einer größeren Welle der Hexenverfolgung im Bodenseeraum. Insgesamt kamen mindestens 48 Frauen im Zuge dieser frühen Verfolgungen ums Leben.
-Aus seinen Erfahrungen in Ravensburg zog Kramer Schlüsse und verarbeitete diese im berüchtigten Buch Malleus Maleficarum (Hexenhammer), das 1486 erstmals erschien. Das Werk diente als Handbuch für Hexenjäger und beeinflusste die Verfolgungspraxis in Europa für Jahrhunderte.
-Sie stehen nun auf dem Holzmarkt. Finden Sie in der näheren Umgebung einen Hinweis auf folgende Frage: Wo wurden Agnes Bader und Anna Mindelheimer gefangen gehalten?
-(Hinweis: Beschränken Sie sich auf die historischen Gebäude.)`,
+        question: `
+        Kramer mustert euch und fragt: "Ihr kennt diese Stadt doch sicher besser als ich. 
+        Könnt ihr mir sagen, wo man Agnes Bader und Anna Mindelheimer untergebracht hat?"
+        `,
         answers: ["Grüner Turm", "Frauentor", "Bauhütte", "Untere Mang"],
         solutions: ["Grüner Turm"],
-        explanation: `Siehe Hinweistafel am Grünen Turm: Vom Mittelalter bis 1942 wurde der Turm als Gefängnis genutzt.
+        explanation: `Siehe Hinweistafel am Grünen Turm: 
+        Der Grüne Turm diente über Jahrhunderte als Gefängnis. 
+        Auch Agnes Bader und Anna Mindelheimer wurden hier 1484 verhört und gefoltert. 
+        Nach ihrem erzwungenen Geständnis verurteilte sie das Ravensburger Stadtgericht zum Tod auf dem Scheiterhaufen.
         TODO: Bild der Hinweistafel`
     },
     {
         title: "Frage 4: Zehntscheuer – Peter Pux",
+        intro: `
+Schnell flüchtet ihr die Grüner-Turm-Straße entlang, um nichts mehr mit dem Inquisitor zu tun haben zu müssen. 
+In der Zehntscheuer findet ihr Zuflucht. 
+Dort gibt gerade der Ravensburger Musiker Peter Pux ein Konzert und stimmt sein Lied ‚Ravensburg, meine Stadt‘ an.
+Nach dem Konzert kommt ihr mit ihm ins Gespräch. 
+Er erzählt euch, dass er in Ravensburg geboren wurde und hier aufgewachsen ist.
+"Wie schön, dass ihr heute Abend dabei wart! 
+Ich freut mich, dass wieder so viele Menschen den Weg in die Zehntscheuer gefunden haben, um meine Musik zu hören."
+Ihr bedankt euch für das tolle Konzert und fragt Peter Pux, wie viele Gäste insgesamt anwesend waren.
+"Das kann ich euch leider nicht genau sagen, aber der Veranstalter hat mir ein paar Zahlen verraten, 
+die euch vielleicht bei der Frage helfen können", antwortet Peter Pux.
+        `,
         type: "number",
-        question: `Beim Konzert von Peter Pux in der Zehntscheuer in Ravensburg nahmen 140 Gäste Getränke, 100 Gäste Essen, wobei 70 Gäste sowohl Getränke als auch Essen nahmen. 10 Gäste nahmen weder Getränke noch Essen.
-Wie viele Zuschauer waren insgesamt anwesend?`,
+        question: `
+        „140 Gäste haben etwas getrunken, 100 Gäste etwas gegessen. 
+        70 Gäste haben sowohl etwas getrunken als auch etwas gegessen. 
+        Weitere 10 Gäste haben weder gegessen noch getrunken.
+        Könnte ihr mir sagen, wie viele Zuhörer ich heute Abend in der Zehntscheuer hatte?"`,
         answers: [],
         solutions: ["180"],
         explanation: `A = 140 Gäste nehmen Getränke
@@ -73,64 +124,121 @@ Anzahl der Gäste gesamt = (A-AB)+(B-AB)+AB+C = (140-70)+(100-70)+70+10 = 180`
     },
     {
         title: "Frage 5: St. Jodok",
+        intro: `
+        Noch ganz unter dem Eindruck des Konzerts in der Zehntscheuer, macht ihr euch auf den Weg zur Kirche St. Jodok.
+        Dort trefft ihr auf den heiligen Jokob, den Namenspatron der Kirche. 
+        Er erzählt euch, dass die Kirche im 14. und 15. Jahrhundert erbaut wurde und eine wichtige Rolle in der Geschichte Ravensburgs spielt.
+        Als Kirche der Unterstadt prägte St. Jodok das geistliche und soziale Leben von Handwerkern und Zünften wie Webern, Gerbern, Schmieden oder Bäckern.
+        Dann führt er euch zu einer Gedenktafel, die an ein besonders dunkles Kapitel der Ravensburger Geschichte erinnert.
+`,
         type: "selection",
         question: `An welches schicksalhaftes Jahr erinnert ein Denkmal bei der Sankt Jodok Kirche?`,
         answers: ["1929", "1943", "1956", "1978"],
         solutions: ["1943"],
-        explanation: `Die Gedenktafel vor der Jodok Kirche erinnert an die 29 Ravensburger, die am 13.03.1943 in das Konzentrationslager Ausschwitz-Birkenau deportiert und in den Jahren 1943 und 1944 ermordet wurden.`,
+        explanation: `Die Gedenktafel vor der Jodok Kirche erinnert an die 29 Ravensburger, die am 13.03.1943 in das Konzentrationslager Auschwitz-Birkenau deportiert und in den Jahren 1943 und 1944 ermordet wurden.`,
         explanationImage: "IMG_Jodok_Kirche.jpg"
     },
     {
         title: "Frage 6: Schwabenkinder",
+        intro: `
+In der Bachstraße begegnet ihr dem Bildhauer Peter Lenk. 
+Er zeigt euch eine seiner Skulpturen und erzählt euch von den Schwabenkindern.
+Im 19. Jahrhundert kamen viele Kinder aus armen Bergregionen wie Tirol, Vorarlberg und Graubünden nach Oberschwaben. 
+Auf sogenannten Kindermärkten wurden sie als Saisonarbeitskräfte vermittelt.
+        `,
         type: "selection",
-        question: `Im 17. bis frühen 20. Jahrhundert wurden jedes Frühjahr tausende Kinder aus armen Bergregionen wie Tirol, Vorarlberg und der Schweiz nach Oberschwaben geschickt, um dort als Saisonarbeitskräfte – sogenannte Schwabenkinder – zu arbeiten. In Ravensburg fand einer der wichtigsten Vermittlungsmärkte statt.
-Ein Kunstwerk des Bildhauers Peter Lenk erinnert heute in der Bachstraße an dieses Kapitel der Geschichte.
-Welche Personengruppen werden in der Skulptur Ravensburger Kindermarkt (Schwabenkinder) von Peter Lenk dargestellt?`,
-        answers: ["Schwabenkinder, Mönche und Adelige", "Schwabenkinder, Lehrer und Stadtwächter", "Schwabenkinder, Bauern und Viehhändler", "Schwabenkinder, Kaufleute und Fabrikarbeiter"],
-        solutions: ["Schwabenkinder, Bauern und Viehhändler"],
-        explanation: ``,
+        question: `
+Peter Lenk deutet auf seine Skulptur an einer Häuserecke in der Bachstraße und fragt euch:
+"Könnt ihr erkennen, welche Personengruppen ich hier dargestellt habe?“
+`,
+        answers: ["Schwabenkinder, Mönche und Adelige", "Schwabenkinder, Lehrer und Stadtwächter", "Schwabenkinder, Knecht und Geistlicher", "Schwabenkinder, Kaufleute und Fabrikarbeiter"],
+        solutions: ["Schwabenkinder, Knecht und Geistlicher"],
+        explanation: `TODO: Bild der Erklärtafel`,
         explanationImage: "IMG_Schwabenkinder.jpg"
     },
     {
-        title: "Frage 7: Bachstraße - GPS Kontrollpunkt",
-        type: "selection",
-        question: `Ein GPS-Kontrollpunkt befindet sich in der Bachstraße.
-Du möchtest zu einem bestimmten Zielpunkt navigieren, dessen GPS-Koordinaten 47 Grad 46.910 Min N, 9 Grad 36.841 Min E sind.
-In welche Richtung musst du dich vom Kontrollpunkt bewegen, um dieses Ziel zu erreichen?
-(Wähle die Himmelsrichtung aus, in die du dich am weiteesten bewegst.)`,
-        answers: ["Norden", "Osten", "Süden", "Westen"],
-        solutions: ["Osten"],
-        explanation: `GPS-Koordinaten der beiden Punkte:
-- Kontrollpunkt Bachstraße: 47 Grad 46.8799 Min N, 9 Grad 36.6539 Min E
-- Ravensburg-Puzzel von dem Rathaus Ravensburg: 47 Grad 46.910 Min N, 9 Grad 36.841 Min E
-Schritt 1: Vergleich der Breitengrade (Nord/Süd-Richtung)
-→ 47 Grad 46.8799 Min N ist kleiner als 47 Grad 46.910 Min N → Ravensburg-Puzzel liegt 0.031 Min nördlich vom Kontrollpunkt.
-Schritt 2: Vergleich der Längengrade (Ost/West-Richtung)
-→ 9 Grad 36.6539 Min E ist kleiner als 9 Grad 36.841 Min E → Ravensburg-Puzzel liegt 0.1871 Min östlich vom Kontrollpunkt.
-Vom Kontrollpunkt in der Bachstraße musst du nach Nordosten gehen, um zum Ravensburg-Puzzel zu gelangen.
-Da der Ravensburg-Puzzel deutlich weiter im Osten liegt als im Norden lautet die Antwort:
-Man muss nach Osten gehen.`
-    },
-    {
-        title: "Frage 8: Seelenhaus",
+        title: "Frage 7: Seelhaus",
+        intro: `
+        Vor dem Seelhaus trefft ihr Friedrich Holbain, den Stifter des Hauses. 
+        "Seit ihr auch auf dem Jakobsweg nach Santiago de Compostela unterwegs?", fragt er euch.
+        "Ich habe das Seelhaus gestiftet, um Pilgern eine Unterkunft zu bieten."
+        Genere würdet ihr in dem Haus übernachten, befürchtet aber, dass ihr nicht genug Geld für die Unterkunft habt.
+        "Keine Sorge", beruhigt euch Friedrich Holbain, "ihr müsst nicht mit Münzen bezahlen, sondern mit Gebeten für meine Seele und die meiner Familie."
+        `,
         type: "number",
-        question: `Es ist das frühe 15. Jahrhundert in Ravensburg. Pilger ziehen durch die Stadt – sie sind auf dem Weg nach Santiago de Compostela. Doch nicht jeder hat Geld für eine Unterkunft.
-Genau hier tritt Fridrich Holbain, ein wohlhabender Patrizier (Erklärung!), auf den Plan.
-Er beschließt, ein Haus zu stiften, in dem diese Pilger Unterkunft finden – bezahlen sollen sie nicht mit Münzen, sondern mit Gebeten für seine Seele und die seiner Familie.
-So entsteht das Seelenhaus, ein Gebäude mitten in der Altstadt, das bis heute an diese Tradition erinnert. Die Inschrift an der Fassade verrät uns Details zum Gebäude.
-In welchem Jahr wurde das Seelenhaus von Fridrich Holbain gestiftet?
-(Warum wurde für ihn gebetet? Seelenhaus oder Seelhaus?)`,
+        question: `
+Friedrich Holbain lächelt euch an:
+"Wenn ihr mir sagen könnt, in welchem Jahr ich dieses Haus gestiftet habe, seid ihr herzlich zum Frühstück eingeladen! 
+Die Antwort findet ihr übrigens an der Fassade.“
+        `,
         answers: [],
         solutions: ["1408"],
         explanation: `Auf der Hinweisstafel an der Südseite des Seelenhauses steht:
-„Im Jahr 1408 nach Christi Geburt wurde dieses Haus von Fridrich Holbain begonnen und gestiftet. Im Jahr 1410 nach Christi Geburt starb Fridrich Holbain, der Stifter dieses Hauses, am Festtag der heiligen Apostel Peter und Paul. Betet zu Gott für ihn, dass er ihm gnädig sei. Amen. Renoviert im Jahr 1933, restauriert im Jahr 1934.“`,
+„Im Jahr 1408 nach Christi Geburt wurde dieses Haus von Friedrich Holbain begonnen und gestiftet. Im Jahr 1410 nach Christi Geburt starb Friedrich Holbain, der Stifter dieses Hauses, am Festtag der heiligen Apostel Peter und Paul. Betet zu Gott für ihn, dass er ihm gnädig sei. Amen. Renoviert im Jahr 1933, restauriert im Jahr 1934.“`,
         explanationImage: "IMG_Seelenhaus.jpg"
     },
     {
-        title: "Frage 9: Ravensburger Puzzel",
+        title: "Frage 8: Ratsstube",
+        intro: `
+        Als ihr über den Marienplatz schlendert, bittet euch August Schuler in seiner Ratsstube und bietet euch ein Getränk an.
+        Ihr nehmt dankend an, setzt euch an die Bar und genießt die Atmosphäre der historischen Kneipe.
+        `,
+        type: "number",
+        question: `
+Ihr beobachtet, wie August Schuler vier befreundete Ehepaare begrüßt. 
+Er gibt jedem der acht Gäste die Hand.
+Anschließend begrüßen sich auch alle Gäste untereinander mit Handschlag. 
+Dabei gibt jeder jedem genau einmal die Hand – allerdings weder sich selbst noch dem eigenen Ehepartner.
+Wie viele Handschläge gibt es insgesamt?
+        `,
+        answers: [],
+        solutions: ["32"],
+        explanation: `
+August Schuler gibt acht Personen die Hand.
+Das erste Paar gibt dem zweiten, dritten und vierten Paar die Hand, also kommt es 12 mal zu einem Handschlag.
+Das zweite Paar gibt noch zusätzlich noch dem dritten und viertem Paar die Hand, also kommt es zusätzlich zu 8 mal zu einem Handschlag.
+Das dritte Paar gibt noch zusätzlich noch dem viertem Paar die Hand, also kommt es zusätzlich zu 4 mal zu einem Handschlag.
+Das vierte Paar hat bereits dem ersten, zweiten und viertem Paar die Hand gegeben.
+Also kommt es insgesamt zu 8+12+8+4=32 mal zu einem Handschlag.`
+    },
+    {
+        title: "Frage 9: Kornhaus/Bücherei",
+        intro: `
+Ihr erreicht den Marienplatz und steht vor einem imposanten historischen Gebäude: dem Kornhaus.
+Dort erwartet euch bereits ein elegant gekleideter Herr. 
+Er stellt sich als Johann Caspar Bagnato vor – ein berühmter Barockbaumeister, der im 18. Jahrhundert in Ravensburg und der Umgebung wirkte.
+„Seid gegrüßt! Ein beeindruckendes Gebäude, nicht wahr? Das Kornhaus wurde bereits 1451/52 errichtet. 
+Ursprünglich diente es als Markt- und Lagerhaus für Getreide aus ganz Oberschwaben. 
+Stellt euch vor, wie hier einst die Händler ihre Waren anboten und die Kornsäcke ein- und ausgeladen wurden!
+Im Jahr 1618 erhielt das Gebäude seine steinerne Fassade. 
+Seit 1984 beherbergte es die Ravensburger Stadtbücherei und wurde damit vom Speicher für Getreide zu einem Speicher für Wissen.
+Doch genug der Geschichte! Ein guter Baumeister achtet schließlich auf jedes Detail.
+Schaut euch die Fassaden einmal genauer an.“
+        `,
+        type: "number",
+        question: `
+Stellt euch vor das Kornhaus und betrachtet die Gebäudeseiten.
+Zählt sämtliche Fenster auf allen Gebäudeseiten – vom Erdgeschoss bis zum obersten Stockwerk.
+Achtung: Die Fenster im Dachbereich (Dachfenster) werden nicht mitgezählt.
+Frage: Wie viele Fenster hat das Kornhaus auf allen Gebäudeseiten insgesamt?
+        `,
+        answers: [],
+        solutions: ["15"],
+        explanation: `Die Bücherei hat auf der Seite, die zum Rathaus zeigt, insgesamt 15 Fenster.`,
+        explanationImage: "IMG_Kornhaus.jpg"
+    },
+    {
+        title: "Frage 10: Ravensburger Puzzel",
+        intro: `
+        Neben dem Rathaus trefft ihr Otto Robert Maier, den Gründer des Ravensburger Spieleverlags.
+        "Ravensburg ist die Stadt der Spiele und Puzzel", erzählt er euch stolz.
+        "Ich habe 1883 das Unternehmen gegründet und heute sind Ravensburger Puzzel weltweit bekannt und beliebt."
+`,
         type: "selection",
-        question: `Ravensburg ist bekannt als die Stadt der Puzzle. Ein besonderes Puzzle hat genauso viele Innenteile wie Randteile. Wie viele Teile hat dieses besondere Puzzle?
-(Hinweis: Es gibt zwei Lösungen. Hier ist aber nur nach einer der beiden gesucht.)`,
+        question: `
+        "Es gibt ein besonderes Puzzel, das genauso viele Innenteile wie Randteile hat.
+Könnt ihr mir sagen, wie viele Teile dieses besondere Puzzel hat?", fragt er euch.
+        `,
         answers: ["35", "40", "48", "55", ],
         solutions: ["48"],
         explanation: `Ein Puzzel mit 35 Teilen hat 5x7 Teile, also 15 Innenteile und 20 Randteile.
@@ -140,35 +248,23 @@ In welchem Jahr wurde das Seelenhaus von Fridrich Holbain gestiftet?
         Hinweis: Ein Puzzel mit 60 Teilen hat 6x10 Teile und damit mit 32 auch gleich vielen Innenteilen und Randteilen.`
     },
     {
-        title: "Frage 10: Ratsstube",
-        type: "number",
-        question: `Herr und Frau Schmidt gehen zusammen mit drei befreundeten Ehepaaren auf eine Party in die Ratsstube. Bei der allgemeinen Begrüßung geben sich alle Freunde die Hand. Selbstverständlich gibt niemand sich selbst oder seinem Ehepartner die Hand.
-Wie oft kommt es zu einem Handschlag?`,
-        answers: [],
-        solutions: ["24"],
-        explanation: `Das erste Paar gibt dem zweiten, dritten und vierten Paar die Hand, also kommt es 12 mal zu einem Handschlag.
-Das zweite Paar gibt noch zusätzlich noch dem dritten und viertem Paar die Hand, also kommt es zusätzlich zu 8 mal zu einem Handschlag.
-Das dritte Paar gibt noch zusätzlich noch dem viertem Paar die Hand, also kommt es zusätzlich zu 4 mal zu einem Handschlag.
-Das vierte Paar hat bereits dem ersten, zweiten und viertem Paar die Hand gegeben.
-Also kommt es insgesamt zu 12+8+4=24 mal zu einem Handschlag.`
-    },
-    {
-        title: "Frage 11: Kornhaus/Bücherei",
-        type: "number",
-        question: `Wie viele Fenster hat die Bücherei auf der Seite die zum Rathaus zeigt?`,
-        answers: [],
-        solutions: ["15"],
-        explanation: `Die Bücherei hat auf der Seite, die zum Rathaus zeigt, insgesamt 15 Fenster.`,
-        explanationImage: "IMG_Kornhaus.jpg"
-    },
-    {
-        title: "Frage 12: Humpis Quartier",
-        type: "selection",
-        question: `Die Familie Humpis war im Spätmittelalter eine der einflussreichsten Fernhandelsfamilien in Ravensburg.
+        title: "Frage 11: Humpis Quartier",
+        intro: `
+        In der Marktstraße begegnet dir Peter Eitel, dem ehemalige Stadtarchivar von Ravensburg. 
+        Er hält Pläne in den Händen und schaut immer wieder zu einigen Häusern der Altstadt hoch.
+        Ihr sprecht ihn an und wollt gerne wissen, was er grade plant.
+        "Hier soll ein neues Museum über die Familie Humpis entstehen", erzählt er begeistert.
+"Die Familie Humpis war im Spätmittelalter eine der einflussreichsten Fernhandelsfamilien in Ravensburg.
 Um 1380 schlossen sie sich mit anderen Familien zur Großen Ravensburger Handelsgesellschaft zusammen.
 Diese Gesellschaft betrieb Handel mit Tüchern und Stoffen bis nach Spanien und Italien und war damit eine der größten deutschen Handelsgesellschaften dieser Zeit.
-Die Humpis waren dabei die bedeutendsten Mitglieder und prägten die Geschichte der Reichsstadt Ravensburg nachhaltig.
-Welches Wappentier repräsentiert die Familie Humpis und dient als Maskottchen des Museums?`,
+Die Humpis waren dabei die bedeutendsten Mitglieder und prägten die Geschichte der Reichsstadt Ravensburg nachhaltig."
+`,
+        type: "selection",
+        question: `
+        Er wendet sich euch zu und lächelt euch an: 
+        "Wir haben sogar schon ein Maskottchen für das Museum. 
+        Könnt ihr mir sagen, welches Tier wir ausgewählt haben?"
+        `,
         answers: ["Löwe", "Windhund", "Adler", "Bär"],
         solutions: ["Windhund"],
         explanation: `Der Name Humpis leitet sich vom mittelhochdeutschen Huntpize ab, was so viel wie Hundebiss bedeutet.
@@ -178,22 +274,48 @@ Der Windhund ist daher nicht nur ein Wappentier, sondern auch das Maskottchen de
 TODO: Bild des Wappens der Familie Humpis`
     },
     {
-        title: "Frage 13: Ravensburger Heimatlied",
+        title: "Frage 12: Ravensburger Heimatlied",
+        intro: `
+        Von der oberen Markstraße habt ihr einen tollen Blick auf das Wahrzeichen von Ravensburg - den Mehlsack.
+        Jedes Jahr wird mit drei Kanonenschüssen das Rutenfest eröffnet.
+        Am Fuße der Treppe begegnet ihr dem Liedtexter Wilhelm Mayer und dem Komponisten Günther Heim. 
+        Beide laden euch herzlich zum nächsten Rutenfest im Juli ein, um gemeinsam das Ravensburger Heimatlied zu singen.
+        `,
         type: "selection",
-        question: `Welches Wort kommt im Ravensburger Heimatlied am häufigsten vor?`,
+        question: `
+        "Wenn ihr uns auch nach sagen könnt, welches Wort im Ravensburger Heimatlied am häufigsten vorkommt, 
+        dann erhaltet ihr einen Rutenkuss von uns", bieten die beiden an.`,
         answers: ["Ravensburg", "Stadt", "tausendmal", "Schussental"],
         solutions: ["tausendmal"],
         explanation: `Das Wort "tausendmal" kommt im Ravensburger Heimatlied insgesamt 4 mal vor, während "Ravensburg" und "Schussental" jeweils nur 3 mal vorkommen. Das Wort "Stadt" kommt nur 1 mal vor. Daher ist die richtige Antwort: "tausendmal".`,
         explanationImage: "IMG_Heimatlied_Markiert.jpg"
     },
     {
-        title: "Frage 14: Mehlsack",
+        title: "Frage 13: Mehlsack",
+        intro: `
+Als ihr euch von Wilhelm Mayer und Günther Heim verabschiedet und euren Weg in Richtung Altstadt fortsetzt, 
+dringt plötzlich ein ungewöhnlicher Klang an eure Ohren: Dudelsäcke!
+Die Musik scheint aus Richtung eines mächtigen, strahlend weißen Turms zu kommen, der sich weithin sichtbar über die Dächer Ravensburgs erhebt.
+Ihr nähert euch dem Turm und erfahrt von einem Passanten, dass es sich um den berühmten Mehlsack handelt.
+Er wurde um 1425 erbaut und trägt eigentlich den Namen „Weißer Turm bei Sankt Michael“. 
+Direkt neben ihm befand sich einst die Klosterkapelle St. Michael, die 1824 durch einen Blitzschlag zerstört wurde.
+Den Namen „Mehlsack“ erhielt der Turm vermutlich aufgrund seiner runden Form und seines hellen, mehlweißen Erscheinungsbildes. 
+Bereits im 16. Jahrhundert ist diese Bezeichnung urkundlich belegt.
+Der Passant erzählt euch außerdem, dass sich eine Ravensburger Dudelsackgruppe nach dem Turm benannt hat und jedes Jahr beim Rutenfest für musikalische Stimmung sorgt.
+Neugierig geworden, beschließt ihr, den Turm gedanklich zu erklimmen. 
+Doch bevor ihr oben ankommt, wartet eine kleine Herausforderung auf euch ...
+`,
         type: "number",
-        question: `Der Mehlsack-Turm ist 51 Meter hoch und hat 253 Stufen bis zur Plattform.
-Ein Besucher steigt den Turm in einem wiederholten Rhythmus:
-Erst 1 Stufe, dann 2 Stufen, danach 3 Stufen,
-und wiederholt diesen Zyklus, bis er die Plattform erreicht.
-Frage: Wie viele Schritte muss der Besucher insgesamt machen, um die Plattform zu erreichen?`,
+        question: `
+Der Mehlsack ist 51 Meter hoch und hat insgesamt 253 Stufen bis zur Aussichtsplattform.
+Ein Besucher steigt den Turm in einem ungewöhnlichen Rhythmus hinauf:
+- Zuerst nimmt er eine Stufe auf einmal.
+- Danach nimmt er zwei Stufen auf einmal.
+- Anschließend nimmt er drei Stufen auf einmal.
+- Dann beginnt das Ganze wieder von vorne: eine, zwei, drei Stufen ...
+Er wiederholt dieses Muster, bis er die Aussichtsplattform erreicht.
+Frage: Wie viele einzelne Schritte benötigt der Besucher insgesamt, um die Plattform zu erreichen?
+`,
         answers: [],
         solutions: ["127"],
         explanation: `Ein kompletter Zyklus hat 1 + 2 + 3 = 6 Stufen. Jeder Zyklus hat 3 Schritte.
@@ -203,12 +325,47 @@ Rest = 253 − 252 = 1 Stufe → benötigt 1 weiteren Schritt
 Der Besucher benötigt 127 Schritte, um die Plattform des Mehlsacks zu erreichen.`
     },
     {
-        title: "Frage 15: Veitsburg – Heinrich der Löwe",
+        title: "Frage 14: Veitsburg – Heinrich der Löwe",
+        intro: `
+Ihr befindet euch im Jahr 1176 und auf der Ravensburg, hoch über dem kleinen Ort Ravensburg. 
+Die mächtige Burg gehört noch den Welfen und ist einer der bedeutenden Herrschaftssitze in Oberschwaben.
+Als ihr über den Burghof schreitet, begegnet ihr einem stattlichen Mann in fürstlicher Kleidung. 
+Er stellt sich vor:
+„Seid gegrüßt, ihr Reisenden! Ich bin Heinrich, Herzog von Sachsen und Bayern. 
+Manche nennen mich auch Heinrich den Löwen.
+Ihr befindet euch hier auf welfischem Boden. 
+Diese Burg ist seit Generationen ein wichtiger Sitz meiner Familie. 
+Die Welfen haben hier ihre Macht in Schwaben begründet. 
+Unterhalb der Burg ist über die Jahre ein Markt entstanden – daraus wird eines Tages eine bedeutende Stadt werden.
+Doch die Zeiten sind unruhig. 
+Mein Vetter, Kaiser Friedrich, den man Barbarossa nennt, und ich sind uns nicht mehr grün.
+Lange waren wir Verbündete. 
+Gemeinsam haben wir die Geschicke des Reiches geprägt. 
+Doch der Kaiser verlangt viel von seinen Fürsten. 
+Als er mich für seinen Feldzug nach Italien um militärische Unterstützung bat, verweigerte ich ihm schließlich meine Hilfe.
+Seitdem ist unser Verhältnis zerrüttet. 
+Der Kaiser will meine Macht beschneiden und meine Herzogtümer an sich bringen. 
+Ich werde mich diesem Ansinnen nicht kampflos beugen!
+Und als wäre das nicht genug, gibt es auch innerhalb meiner eigenen Familie Streit um das Erbe unserer süddeutschen Besitzungen. 
+Mein Onkel Welf VI. verfügt über große Ländereien hier in Oberschwaben. 
+Was aus ihnen wird, ist noch nicht entschieden.
+
+Doch genug der Politik! Ein wenig Zerstreuung muss sein. 
+Auf der Burg wird heute ein großes Ritterturnier veranstaltet. 
+Die besten Lanzenkämpfer des Landes treten gegeneinander an.
+Eure Aufgabe wird es sein, herauszufinden, wie sich die Ritter geschlagen haben. 
+Vielleicht könnt ihr mir ja zeigen, dass ihr nicht nur etwas von Geschichte, sondern auch von Mathematik versteht!“
+Heinrich lächelt, weist auf den Turnierplatz und führt euch zu den versammelten Rittern.
+„Nun denn – das Turnier möge beginnen!“
+`,
         type: "number",
-        question: `Bei einem Turnier, bei dem sich Ritter mit der Lanze aus dem Sattel stoßen, tritt jeder Ritter gegen jeden der anderen genau einmal an.
-Nach den erfolgten 36 Waffengängen wird Ritter Kunibert vom Berg einmal mehr zum Sieger gekürt.
-Sein jüngerer Bruder, Ritter Eberhart der Rote, der zum ersten Mal bei dem Turnier mitmachte, belegte leider nur den vorletzten Platz.
-Auf welchem Platz genau war Eberhart?`,
+        question: `
+„Nun zu den tapferen Recken: Beim heutigen Turnier tritt jeder Ritter mit seiner Lanze gegen jeden anderen Ritter genau einmal an.
+Nach insgesamt 36 Waffengängen wird mein treuer Ritter Kunibert vom Berg einmal mehr zum Turniersieger gekürt.
+Sein jüngerer Bruder, Ritter Eberhart der Rote, nimmt hingegen zum ersten Mal an diesem Turnier teil. 
+Leider muss er sich mit dem vorletzten Platz zufriedengeben.
+Doch sagt: Auf welchem Platz ist Eberhart gelandet?“        
+`,
         answers: [],
         solutions: ["8"],
         explanation: `Bei einem Turnier mit zwei Teilnehmern gibt es genau einen Waffengang. Bei drei Teilnehmern gibt es drei Waffengänge, bei vier Teilnehmern sechs Waffengänge, bei fünf Teilnehmern zehn Waffengänge, bei sechs Teilnehmern 15 Waffengänge, bei sieben Teilnehmern 21 Waffengänge, bei acht Teilnehmern 28 Waffengänge und bei neun Teilnehmern 36 Waffengänge.
@@ -237,7 +394,7 @@ function showQuestion() {
     const box = document.getElementById("questionAnswers");
     box.classList.toggle("answer-grid", Boolean(question.answerIllustrations));
     document.getElementById("questionTitle").textContent = question.title;
-    document.getElementById("questionContext").textContent = "";
+    document.getElementById("questionContext").textContent = question.intro || "";
     document.getElementById("questionText").innerHTML = question.question.replace(/\n/g, "<br>");
     const illustrationContainer = document.getElementById("questionIllustrations");
     illustrationContainer.innerHTML = "";
