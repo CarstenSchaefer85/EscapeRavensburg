@@ -1,3 +1,128 @@
+const introContent = 
+{
+    title: `Zeitreise durch Ravensburg!`,
+    text: 
+`
+Willkommen zu einer ganz besonderen Reise durch die Geschichte Ravensburgs!
+<br>
+Stellt euch vor, ihr entdeckt bei einem Besuch im Ravensburger Stadtarchiv eine geheimnisvolle, jahrhundertealte Schriftrolle. 
+Sie stammt vermutlich aus der Zeit der Welfen und enthält eine rätselhafte Botschaft. 
+Doch große Teile des Textes sind verschlüsselt. 
+Nur wer die Geschichte Ravensburgs kennt und die darin verborgenen Aufgaben löst, kann das Geheimnis lüften.
+<br>
+Kaum habt ihr die Schriftrolle berührt, beginnt sie geheimnisvoll zu leuchten. 
+Plötzlich findet ihr euch mitten in einer anderen Zeit wieder!
+<br>
+Eure Reise führt euch durch viele Jahrhunderte Ravensburger Stadtgeschichte. 
+Ihr begegnet bedeutenden Persönlichkeiten, historischen Händlern, Baumeistern, Musikern und sogar einem Herzog. 
+Dabei entdeckt ihr die schönsten und geschichtsträchtigsten Orte der Stadt.
+<br>
+Doch ganz so einfach wird eure Zeitreise nicht: 
+An jeder Station wartet eine knifflige Aufgabe auf euch. 
+Mal müsst ihr euer mathematisches Geschick unter Beweis stellen, mal genau hinschauen, 
+kombinieren oder euer Wissen über die Ravensburger Geschichte einsetzen.
+<br>
+<strong>Eure Mission:</strong>
+<ul>
+  <li>Begebt euch auf eine spannende Zeitreise durch die Ravensburger Geschichte.</li>
+  <li>RBesucht 14 historische Stationen und löst insgesamt 14 Fragen.</li>
+  <li>Entdeckt bekannte Sehenswürdigkeiten und erfahrt spannende Geschichten über die Menschen, die Ravensburg geprägt haben.</li>
+  <li>Sammelt möglichst viele richtige Antworten und beweist, dass ihr echte Ravensburg-Kenner seid!</li>
+  </ul>
+Die Strecke führt euch durch die historische Altstadt hinauf zur Veitsburg und wieder zurück. 
+Insgesamt legt ihr dabei ungefähr <strong>XX Kilometer</strong> zurück. 
+Plant für eure Zeitreise etwa <strong>YY Stunden</strong> ein.
+<br>
+Seid ihr bereit? 
+Dann haltet die Augen offen, spitzt die Ohren und macht euch auf den Weg durch die Jahrhunderte!
+<br>
+<strong>Eure Zeitreise durch Ravensburg beginnt jetzt!</strong>
+`
+};
+
+const outtroContent = 
+{
+    title: `Geschafft! Eure Zeitreise durch Ravensburg ist beendet!`,
+    text1: 
+`
+Ihr habt euch durch die Jahrhunderte gekämpft, seid bedeutenden Persönlichkeiten begegnet, 
+habt knifflige Rätsel gelöst und zahlreiche historische Orte entdeckt.
+Nun steht ihr hoch oben auf der Veitsburg und genießt den herrlichen Blick über Ravensburg. 
+Von hier oben könnt ihr die Dächer der Altstadt erkennen. 
+Besonders auffällig sind die vielen Türme, die das Stadtbild prägen: 
+der Mehlsack, der Blaserturm, der Grüne Turm und viele weitere.
+Nicht umsonst wird Ravensburg auch die <strong>„Stadt der Türme“</strong> genannt!
+<br>
+Plötzlich tritt Heinrich der Löwe wieder zu euch und blickt neugierig auf eure Reise.
+„Nun, ihr habt euch wahrlich tapfer geschlagen! 
+Doch bevor ich euch verabschiede, möchte ich wissen, 
+wie erfolgreich ihr die Herausforderungen meiner Stadt gemeistert habt.
+Lasst uns eure Antworten zählen!“
+`,
+    text2: 
+`
+Heinrich betrachtet das Ergebnis und verkündet:
+`,
+    text3: 
+`
+Heinricht holt ein kunstvoll verziertes Pergament hervor und überreicht es euch:
+„Nehmt diese Auszeichnung als Zeichen meiner Anerkennung! 
+Ihr habt Ravensburgs Geschichte erkundet, eure Klugheit unter Beweis gestellt 
+und euch euren Platz in den Annalen dieser Stadt verdient.
+Lebt wohl, ihr Reisenden! Und vergesst nicht: Ravensburg wird euch immer willkommen heißen!“
+`,
+    text4: 
+`
+Mit diesen Worten verabschiedet sich Heinrich der Löwe von euch. 
+Die geheimnisvolle Schriftrolle beginnt erneut zu leuchten 
+und bringt euch zurück in eure eigene Zeit.
+Doch die Erinnerungen an eure Reise bleiben: 
+die Geschichten der Menschen, die historischen Gebäude und die vielen Türme, 
+die Ravensburg bis heute zu einer ganz besonderen Stadt machen.
+<br>
+<strong>Herzlichen Glückwunsch! Ihr habt eure Zeitreise durch Ravensburg erfolgreich gemeistert!</strong>
+`,
+    Auswertung_0bis4: `
+„Nun, ihr habt euch auf eine weite Reise durch meine Stadt begeben. 
+Nicht jedes Rätsel konntet ihr lösen, doch ihr habt euch nicht entmutigen lassen. 
+Auch ein tapferer Ritter muss nicht alles wissen – entscheidend ist, 
+dass er neugierig bleibt und sich neuen Herausforderungen stellt. 
+Ich ernenne euch hiermit zu Reisenden durch Ravensburg! 
+Möge eure Neugier euch noch an viele spannende Orte führen!“
+    `,
+    Auswertung_5bis8: `
+„Ihr habt euch wacker geschlagen! 
+Einige Geheimnisse meiner Stadt konntet ihr lüften und so manches Rätsel erfolgreich lösen. 
+Ihr habt bewiesen, dass ihr ein gutes Gespür für Geschichte besitzt. 
+Ich ernenne euch hiermit zu Geschichtskennern von Ravensburg! 
+Tragt euer Wissen mit Stolz weiter!“
+    `,
+        Auswertung_9bis11: `
+„Ausgezeichnet! Ihr kennt euch wahrlich gut in meiner Stadt aus. 
+Ihr habt zahlreiche Herausforderungen gemeistert und bewiesen, 
+dass euch weder historische Geschichten noch knifflige Aufgaben so leicht aus der Ruhe bringen. 
+Ich ernenne euch hiermit zu Ravensburger Stadtexperten! 
+Eine solche Leistung verdient Anerkennung!“   
+    `,
+        Auswertung_12bis13: `
+„Beim Barte meines Löwen! 
+Das ist eine beeindruckende Leistung! 
+Nur wenige Reisende hätten so viele meiner Rätsel lösen können. 
+Ihr habt euren Verstand geschärft, eure Beobachtungsgabe bewiesen 
+und euch als wahre Meister der Rätsel erwiesen. 
+Diese Auszeichnung habt ihr euch redlich verdient!“    
+    `,
+        Auswertung_14: `
+„Alle 14 Herausforderungen gemeistert! Eine wahrlich außergewöhnliche Leistung! 
+Ihr habt nicht nur Mut und Ausdauer bewiesen, sondern auch einen scharfen Verstand 
+und ein beeindruckendes Wissen über meine Stadt. 
+Ich ernenne euch hiermit zu würdigen Rittern von Ravensburg! 
+Mögen eure Namen in die Annalen eingehen. 
+Seid stolz auf eure Leistung, denn ihr habt euch diese Ehre redlich verdient!“  
+    `
+};
+
+
 const questions = [
     {
         title: "Frage 1: Rathaus und Oberbürgermeisterwahl",
@@ -8,14 +133,14 @@ In Ravensburg teilen sich traditionell ein katholischer und ein evangelischer B�
 Damit soll sichergestellt werden, dass beide Konfessionen in der Stadtregierung vertreten sind.
 Heute bin ich an der Reihe, euch zu empfangen. 
 Mein katholischer Amtskollege Joseph Emanuel von Ortlieb übernimmt nächsten Monat die Amtsgeschäfte.
-Doch bevor ich euch mehr über unsere Stadt erzähle, habe ich eine kleine Rechenaufgabe für euch.“
-       `,
-        type: "selection",
-        question: `
-"Wir stehen grade vor der Herausvorderung die Marienplatz neu zu gestalten. 
+Doch bevor ich euch mehr über unsere Stadt erzähle, habe ich eine kleine Rechenaufgabe für euch.
+Wir stehen grade vor der Herausvorderung die Marienplatz neu zu gestalten. 
 Die Bürger haben über vier verschiedene Konzepte abgestimmt.
 Insgesamt haben 2.800 Bürger abgestimmt.
 Der Vorschlag mit den meisten Stimmen liegt 200 Stimmen vor dem zweitplatzierten, 400 Stimmen vor dem drittplatzierten und 600 Stimmen vor dem viertplatzierten Vorschlag.
+`,
+        type: "selection",
+        question: `
 Wie viele Stimmen hat der Vorschlag mit den meisten Stimmen erhalten?“, will Johann Jakob Merkel von euch wissen.
 `,
         answers: ["600", "800", "1000", "1200"],
@@ -29,7 +154,7 @@ Nun setzt man die Gleichungen (2)-(4) in Gleichung (1) ein:
 A+(A-200)+(A-400)+(A-600)=2800
 Die Kandiaten haben folgende Anzahl an Stimmen erhalten:
 A=1000; B=800; C=600; D=400`
-    },
+    }/*,
     {
         title: "Frage 2: Sparkasse Ravensburg / Waagehaus",
         intro: `
@@ -224,7 +349,14 @@ Frage: Wie viele Fenster hat das Kornhaus auf allen Gebäudeseiten insgesamt?
         `,
         answers: [],
         solutions: ["15"],
-        explanation: `Die Bücherei hat auf der Seite, die zum Rathaus zeigt, insgesamt 15 Fenster.`,
+        explanation: `
+        Die Bücherei hat auf der Nortseite insgesamt 15 Fenster, 
+        auf der Ostseite XXX Fenster, 
+        auf der Südseit XXX Fester
+        und auf der Westseite XXX Fenster.
+        Damit lautet die Anwort XXX Fenster.
+        /TODO: Bilder von den anderen Seiten.
+        `,
         explanationImage: "IMG_Kornhaus.jpg"
     },
     {
@@ -236,34 +368,33 @@ Frage: Wie viele Fenster hat das Kornhaus auf allen Gebäudeseiten insgesamt?
 `,
         type: "selection",
         question: `
-        "Es gibt ein besonderes Puzzel, das genauso viele Innenteile wie Randteile hat.
+"Es gibt ein besonderes Puzzel, das aus gleich viele Innenteile wie Randteile besteht.
+Randteile sind alle Puzzleteile, die mindestens eine gerade Außenkante besitzen. 
+Innenteile sind vollständig von anderen Teilen umgeben.
 Könnt ihr mir sagen, wie viele Teile dieses besondere Puzzel hat?", fragt er euch.
         `,
-        answers: ["35", "40", "48", "55", ],
+        answers: ["35", "40", "48", "55"],
         solutions: ["48"],
         explanation: `Ein Puzzel mit 35 Teilen hat 5x7 Teile, also 15 Innenteile und 20 Randteile.
         Ein Puzzel mit 40 Teilen hat 5x8 Teile, also 18 Innenteile und 22 Randteile.
         Ein Puzzel mit 48 Teilen hat 6x8 Teile, also 24 Innenteile und 24 Randteile.
         Ein Puzzel mit 55 Teilen hat 5x11 Teile, also 27 Innenteile und 28 Randteile.
-        Hinweis: Ein Puzzel mit 60 Teilen hat 6x10 Teile und damit mit 32 auch gleich vielen Innenteilen und Randteilen.`
+        Hinweis: Ein Puzzel mit 60 Teilen hat 5x12 Teile und damit mit 30 auch gleich vielen Innenteilen und Randteilen.`
     },
     {
         title: "Frage 11: Humpis Quartier",
         intro: `
-        In der Marktstraße begegnet dir Peter Eitel, dem ehemalige Stadtarchivar von Ravensburg. 
-        Er hält Pläne in den Händen und schaut immer wieder zu einigen Häusern der Altstadt hoch.
-        Ihr sprecht ihn an und wollt gerne wissen, was er grade plant.
-        "Hier soll ein neues Museum über die Familie Humpis entstehen", erzählt er begeistert.
-"Die Familie Humpis war im Spätmittelalter eine der einflussreichsten Fernhandelsfamilien in Ravensburg.
-Um 1380 schlossen sie sich mit anderen Familien zur Großen Ravensburger Handelsgesellschaft zusammen.
-Diese Gesellschaft betrieb Handel mit Tüchern und Stoffen bis nach Spanien und Italien und war damit eine der größten deutschen Handelsgesellschaften dieser Zeit.
-Die Humpis waren dabei die bedeutendsten Mitglieder und prägten die Geschichte der Reichsstadt Ravensburg nachhaltig."
+In der Marktstraße begegnet ihr Peter Eitel, dem ehemaligen Stadtarchivar von Ravensburg. 
+Er betrachtet die historischen Häuser und erzählt euch begeistert von der Geschichte der Familie Humpis.
+"Die Familie Humpis gehörte zu den bedeutendsten Ravensburger Fernhandelsfamilien des Spätmittelalters. 
+Gemeinsam mit anderen Familien gründeten sie um 1380 die Große Ravensburger Handelsgesellschaft. 
+Diese Gesellschaft betrieb Handel mit Tüchern und Stoffen bis nach Spanien und Italien."
 `,
         type: "selection",
         question: `
-        Er wendet sich euch zu und lächelt euch an: 
-        "Wir haben sogar schon ein Maskottchen für das Museum. 
-        Könnt ihr mir sagen, welches Tier wir ausgewählt haben?"
+Er wendet sich euch zu und lächelt euch an: 
+"Wenn ihr euch das Humpis-Quartier genauer anschaut, werdet ihr auch unser besonderes Maskottchen entdecken. 
+Könnt ihr mir sagen, welches Tier wir dafür ausgewählt haben?‘“
         `,
         answers: ["Löwe", "Windhund", "Adler", "Bär"],
         solutions: ["Windhund"],
@@ -276,15 +407,16 @@ TODO: Bild des Wappens der Familie Humpis`
     {
         title: "Frage 12: Ravensburger Heimatlied",
         intro: `
-        Von der oberen Markstraße habt ihr einen tollen Blick auf das Wahrzeichen von Ravensburg - den Mehlsack.
-        Jedes Jahr wird mit drei Kanonenschüssen das Rutenfest eröffnet.
-        Am Fuße der Treppe begegnet ihr dem Liedtexter Wilhelm Mayer und dem Komponisten Günther Heim. 
-        Beide laden euch herzlich zum nächsten Rutenfest im Juli ein, um gemeinsam das Ravensburger Heimatlied zu singen.
-        `,
+Von der oberen Marktstraße aus habt ihr einen wunderbaren Blick auf das Wahrzeichen Ravensburgs: den Mehlsack.
+Jedes Jahr wird von dort oben mit drei Kanonenschüssen das Rutenfest eröffnet.
+Am Fuße der Treppe begegnet ihr dem Liedtexter Wilhelm Mayer und dem Komponisten Günther Heim. 
+Die beiden erzählen euch vom Ravensburger Heimatlied und laden euch herzlich ein, beim nächsten Rutenfest im Juli mitzusingen.
+`,
         type: "selection",
         question: `
-        "Wenn ihr uns auch nach sagen könnt, welches Wort im Ravensburger Heimatlied am häufigsten vorkommt, 
-        dann erhaltet ihr einen Rutenkuss von uns", bieten die beiden an.`,
+"Wenn ihr uns sagen könnt, welches Wort in unserem Heimatlied am häufigsten vorkommt, 
+bekommt ihr von uns einen echten Rutenkuss!"
+`,
         answers: ["Ravensburg", "Stadt", "tausendmal", "Schussental"],
         solutions: ["tausendmal"],
         explanation: `Das Wort "tausendmal" kommt im Ravensburger Heimatlied insgesamt 4 mal vor, während "Ravensburg" und "Schussental" jeweils nur 3 mal vorkommen. Das Wort "Stadt" kommt nur 1 mal vor. Daher ist die richtige Antwort: "tausendmal".`,
@@ -327,7 +459,7 @@ Der Besucher benötigt 127 Schritte, um die Plattform des Mehlsacks zu erreichen
     {
         title: "Frage 14: Veitsburg – Heinrich der Löwe",
         intro: `
-Ihr befindet euch im Jahr 1176 und auf der Ravensburg, hoch über dem kleinen Ort Ravensburg. 
+Ihr befindet euch im Jahr 1176 und auf der Burg Ravensburg, hoch über dem kleinen Ort Ravensburg. 
 Die mächtige Burg gehört noch den Welfen und ist einer der bedeutenden Herrschaftssitze in Oberschwaben.
 Als ihr über den Burghof schreitet, begegnet ihr einem stattlichen Mann in fürstlicher Kleidung. 
 Er stellt sich vor:
@@ -360,31 +492,27 @@ Heinrich lächelt, weist auf den Turnierplatz und führt euch zu den versammelte
 `,
         type: "number",
         question: `
-„Nun zu den tapferen Recken: Beim heutigen Turnier tritt jeder Ritter mit seiner Lanze gegen jeden anderen Ritter genau einmal an.
-Nach insgesamt 36 Waffengängen wird mein treuer Ritter Kunibert vom Berg einmal mehr zum Turniersieger gekürt.
-Sein jüngerer Bruder, Ritter Eberhart der Rote, nimmt hingegen zum ersten Mal an diesem Turnier teil. 
-Leider muss er sich mit dem vorletzten Platz zufriedengeben.
-Doch sagt: Auf welchem Platz ist Eberhart gelandet?“        
+„Bei meinem heutigen Ritterturnier tritt jeder Ritter gegen jeden anderen genau einmal an.
+Nach insgesamt 36 Waffengängen wird mein treuer Ritter Kunibert vom Berg zum Sieger gekürt.
+Sein jüngerer Bruder, Ritter Eberhart der Rote, nimmt zum ersten Mal teil und landet leider auf dem vorletzten Platz.
+Doch sagt: Auf welchem Platz ist Eberhart gelandet?“      
 `,
         answers: [],
         solutions: ["8"],
         explanation: `Bei einem Turnier mit zwei Teilnehmern gibt es genau einen Waffengang. Bei drei Teilnehmern gibt es drei Waffengänge, bei vier Teilnehmern sechs Waffengänge, bei fünf Teilnehmern zehn Waffengänge, bei sechs Teilnehmern 15 Waffengänge, bei sieben Teilnehmern 21 Waffengänge, bei acht Teilnehmern 28 Waffengänge und bei neun Teilnehmern 36 Waffengänge.
 Also nahmen genau 9 Ritter an dem Turnier teil und Ritter Eberhart wurde Achter.`
-    }
+    }*/
 ];
 
-let current = 0;
+let current = 0;    
 let score = 0;
 
-const login = document.getElementById("login");
 document.title = "Escape Ravensburg";
-document.getElementById("loginTitle").textContent = "Escape Ravensburg";
-document.getElementById("loginText").textContent = "";
-document.getElementById("code").style.display = "none";
-login.querySelector("button").textContent = "Quiz starten";
+document.getElementById("introTitle").textContent = introContent.title;
+document.getElementById("introText").innerHTML = introContent.text;
 
-function showLogin() {
-    login.style.display = "none";
+function startQuiz() {
+    document.getElementById("intro").style.display = "none";
     document.getElementById("quiz").style.display = "block";
     showQuestion();
 }
@@ -519,6 +647,33 @@ function next() {
 function finish() {
     document.getElementById("quiz").style.display = "none";
     document.getElementById("result").style.display = "block";
-    document.getElementById("resultTitle").textContent = "Quiz abgeschlossen";
-    document.getElementById("resultText").innerHTML = `<p>Du hast <strong>${score} von ${questions.length} Fragen</strong> richtig beantwortet.</p>`;
+    document.getElementById("resultTitle").textContent = outtroContent.title;
+    document.getElementById("resultText1").innerHTML = outtroContent.text1;
+    document.getElementById("resultText2").innerHTML = outtroContent.text2;
+    document.getElementById("resultText3").innerHTML = outtroContent.text3;
+    document.getElementById("resultText4").innerHTML = outtroContent.text4;
+    document.getElementById("resultScore").innerHTML = `Ihr habt <strong>${score} von ${questions.length} Fragen</strong> richtig beantwortet.`;
+
+    const evaluation = score === 14
+        ? outtroContent.Auswertung_14
+        : score >= 12
+            ? outtroContent.Auswertung_12bis13
+            : score >= 9
+                ? outtroContent.Auswertung_9bis11
+                : score >= 5
+                    ? outtroContent.Auswertung_5bis8
+                    : outtroContent.Auswertung_0bis4;
+    document.getElementById("resultFeedback").textContent = evaluation;
+    const award = score === 14
+        ? { title: "Ritter von Ravensburg", image: "urkunde-ritter.svg" }
+        : score >= 12
+            ? { title: "Meister der Rätsel", image: "urkunde-meister.svg" }
+            : score >= 9
+                ? { title: "Ravensburger Stadtexperte", image: "urkunde-stadtexperte.svg" }
+                : score >= 5
+                    ? { title: "Geschichtskenner von Ravensburg", image: "urkunde-geschichtskenner.svg" }
+                    : { title: "Reisender durch Ravensburg", image: "urkunde-reisender.svg" };
+    const awardImage = document.getElementById("resultAward");
+    awardImage.src = award.image;
+    awardImage.alt = `Auszeichnung: ${award.title}`;
 }

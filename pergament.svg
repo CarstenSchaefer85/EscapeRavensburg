@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Aufgerolltes Pergament</title>
+  <desc id="description">Ein leeres, leicht gewelltes Pergament mit eingerollten Seiten.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e9bd"/>
+      <stop offset="0.52" stop-color="#ead39b"/>
+      <stop offset="1" stop-color="#d7b875"/>
+    </linearGradient>
+    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c59b56"/>
+      <stop offset="0.45" stop-color="#f2dfb0"/>
+      <stop offset="1" stop-color="#bd914d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#55432a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M98 67 Q118 51 142 62 Q180 70 220 60 Q278 49 326 62 Q390 76 447 61 Q488 51 520 68 L509 278 Q472 294 431 280 Q374 266 323 282 Q269 298 216 280 Q166 264 126 282 Q103 290 91 275 Z" fill="url(#paper)" stroke="#9f7842" stroke-width="4"/>
+    <path d="M101 68 Q124 81 121 173 Q118 248 93 276 Q72 270 72 249 L80 90 Q82 71 101 68Z" fill="url(#roll)" stroke="#9f7842" stroke-width="4"/>
+    <path d="M516 69 Q540 78 538 104 L531 257 Q529 279 507 278 Q484 258 488 174 Q491 94 516 69Z" fill="url(#roll)" stroke="#9f7842" stroke-width="4"/>
+    <path d="M105 82 Q120 94 117 168 Q115 235 96 261" fill="none" stroke="#fff0c9" stroke-opacity="0.65" stroke-width="5"/>
+    <path d="M516 85 Q501 111 500 174 Q499 239 514 261" fill="none" stroke="#fff0c9" stroke-opacity="0.6" stroke-width="5"/>
+    <path d="M142 90 Q177 98 210 89 M151 253 Q187 243 222 253 M415 90 Q450 97 478 87 M407 253 Q448 242 478 253" fill="none" stroke="#a77f48" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+</svg>

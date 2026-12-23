@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title id="title">Ravensburger Stadtexperte</title>
+  <defs>
+    <linearGradient id="paper" x2="0.8" y2="1"><stop stop-color="#fff4d5"/><stop offset="1" stop-color="#ddc18c"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#46351e" flood-opacity=".22"/></filter>
+  </defs>
+  <path d="M91 46 Q119 59 147 46 Q187 59 227 46 Q274 59 318 46 Q366 59 410 46 Q458 59 505 46 Q550 59 594 46 Q637 58 681 46 Q706 54 710 80 L700 116 Q713 151 700 190 Q713 230 700 270 Q713 309 700 348 Q712 386 700 423 Q670 438 637 426 Q593 439 550 426 Q505 439 460 426 Q414 439 368 426 Q322 439 276 426 Q230 439 184 426 Q141 439 101 426 Q83 411 94 379 Q81 341 94 303 Q81 264 94 226 Q81 186 94 149 Q82 111 94 78Z" fill="url(#paper)" stroke="#875d35" stroke-width="5" filter="url(#shadow)"/>
+  <rect x="119" y="79" width="562" height="314" rx="8" fill="none" stroke="#8e633b" stroke-width="3"/>
+  <rect x="130" y="90" width="540" height="292" rx="5" fill="none" stroke="#b98a53" stroke-width="1.5"/>
+  <g fill="#8e633b"><path d="M136 104l12-12 12 12-12 12zM652 104l12-12 12 12-12 12zM136 368l12-12 12 12-12 12zM652 368l12-12 12 12-12 12z"/><circle cx="400" cy="127" r="8"/><circle cx="400" cy="348" r="8"/></g>
+  <g fill="none" stroke="#8e633b" stroke-width="2"><path d="M163 131q-18-17-26 0t26 0q18-17 26 0M637 131q18-17 26 0t-26 0q-18-17-26 0M163 341q-18 17-26 0t26 0q18 17 26 0M637 341q18 17 26 0t-26 0q-18 17-26 0"/></g>
+  <text x="400" y="177" text-anchor="middle" fill="#794f30" font-family="Georgia,serif" font-size="22" letter-spacing="3">EHRENURKUNDE</text>
+  <path d="M290 195h220m-110-7 7 7-7 7-7-7z" fill="none" stroke="#a77a4b" stroke-width="2"/>
+  <text x="400" y="244" text-anchor="middle" fill="#3d3027" font-family="Georgia,serif" font-size="34" font-weight="bold">Ravensburger</text>
+  <text x="400" y="286" text-anchor="middle" fill="#3d3027" font-family="Georgia,serif" font-size="37" font-weight="bold">Stadtexperte</text>
+  <text x="400" y="333" text-anchor="middle" fill="#794f30" font-family="Georgia,serif" font-size="17" font-style="italic">Für Ortskenntnis und Scharfsinn</text>
+</svg>

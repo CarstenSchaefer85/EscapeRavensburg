@@ -10,18 +10,10 @@
 <body>
 
 <div class="container">
-	<!-- LOGIN -->
-	<div id="login">
-		<h2 id="loginTitle"></h2>
-		<div id="loginText"></div>
-		<input id="code" placeholder="DD.MM.YYYY">
-		<button onclick="showLogin()">Start</button>
-	</div>
-	
 	<!-- EINLEITUNG -->
-    <div id="intro" style="display:none">
+    <div id="intro">
         <h1 id="introTitle"></h1>
-        <div id="introText"></div>
+		<div id="introText"></div>
         <button onclick="startQuiz()">Quiz starten</button>
     </div>
 
@@ -50,7 +42,17 @@
     <!-- SCHLUSS -->
     <div id="result" style="display:none">
         <h1 id="resultTitle"></h1>
-		<div id="resultText"></div>
+		<div id="resultText">
+			<p id="resultText1">Hier Text 1 ergänzen.</p>
+			<div class="result-evaluation" aria-live="polite">
+				<p id="resultScore"></p>
+			</div>
+			<p id="resultText2">Hier Text 2 ergänzen.</p>
+			<p id="resultFeedback">Hier Feedback ergänzen.</p>	
+			<p id="resultText3">Hier Text 3 ergänzen.</p>
+			<img id="resultAward" class="result-parchment" src="urkunde-reisender.svg" alt="Auszeichnung: Reisender durch Ravensburg">
+			<p id="resultText4">Hier Text 4 ergänzen.</p>
+		</div>
     </div>
 
 </div>

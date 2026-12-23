@@ -80,6 +80,30 @@ h2 {
     margin-bottom: 20px;
 }
 
+.result-evaluation {
+    margin: 22px 0;
+    padding: 14px 18px;
+    border-left: 4px solid #ff4f81;
+    background: #fff3f6;
+    text-align: center;
+}
+
+.result-evaluation p {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.result-evaluation p:last-child {
+    margin-bottom: 0;
+}
+
+.result-parchment {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    margin: 24px auto;
+}
+
 
 /* =========================
    BUTTONS
