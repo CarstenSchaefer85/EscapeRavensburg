@@ -42,7 +42,7 @@ Dann haltet die Augen offen, spitzt die Ohren und macht euch auf den Weg durch d
 
 const outtroContent = 
 {
-    title: `Geschafft! Eure Zeitreise durch Ravensburg ist beendet!`,
+    title: `Geschafft!`,
     text1: 
 `
 Ihr habt euch durch die Jahrhunderte gekämpft, seid bedeutenden Persönlichkeiten begegnet, 
@@ -122,6 +122,39 @@ Seid stolz auf eure Leistung, denn ihr habt euch diese Ehre redlich verdient!“
     `
 };
 
+const scoreLevels = [
+    {
+        max: 4,
+        evaluation: outtroContent.Auswertung_0bis4,
+        title: "Reisender durch Ravensburg",
+        image: "urkunde-reisender.svg"
+    },
+    {
+        max: 8,
+        evaluation: outtroContent.Auswertung_5bis8,
+        title: "Geschichtskenner von Ravensburg",
+        image: "urkunde-geschichtskenner.svg"
+    },
+    {
+        max: 11,
+        evaluation: outtroContent.Auswertung_9bis11,
+        title: "Ravensburger Stadtexperte",
+        image: "urkunde-stadtexperte.svg"
+    },
+    {
+        max: 13,
+        evaluation: outtroContent.Auswertung_12bis13,
+        title: "Meister der Rätsel",
+        image: "urkunde-meister.svg"
+    },
+    {
+        max: Infinity,
+        evaluation: outtroContent.Auswertung_14,
+        title: "Ritter von Ravensburg",
+        image: "urkunde-ritter.svg"
+    }
+];
+
 
 const questions = [
     {
@@ -137,11 +170,11 @@ Doch bevor ich euch mehr über unsere Stadt erzähle, habe ich eine kleine Reche
 Wir stehen grade vor der Herausvorderung die Marienplatz neu zu gestalten. 
 Die Bürger haben über vier verschiedene Konzepte abgestimmt.
 Insgesamt haben 2.800 Bürger abgestimmt.
-Der Vorschlag mit den meisten Stimmen liegt 200 Stimmen vor dem zweitplatzierten, 400 Stimmen vor dem drittplatzierten und 600 Stimmen vor dem viertplatzierten Vorschlag.
+Der Vorschlag mit den meisten Stimmen liegt 200 Stimmen vor dem zweitplatzierten, 400 Stimmen vor dem drittplatzierten und 600 Stimmen vor dem viertplatzierten Vorschlag."
 `,
         type: "selection",
         question: `
-Wie viele Stimmen hat der Vorschlag mit den meisten Stimmen erhalten?“, will Johann Jakob Merkel von euch wissen.
+"Wie viele Stimmen hat der Vorschlag mit den meisten Stimmen erhalten?“, will Johann Jakob Merkel von euch wissen.
 `,
         answers: ["600", "800", "1000", "1200"],
         solutions: ["1000"],
@@ -154,7 +187,7 @@ Nun setzt man die Gleichungen (2)-(4) in Gleichung (1) ein:
 A+(A-200)+(A-400)+(A-600)=2800
 Die Kandiaten haben folgende Anzahl an Stimmen erhalten:
 A=1000; B=800; C=600; D=400`
-    }/*,
+    },
     {
         title: "Frage 2: Sparkasse Ravensburg / Waagehaus",
         intro: `
@@ -195,7 +228,8 @@ Nach ineinander einsetzen und umformen ergibt sich:
 → F = 3D,
 → K = 4D,
 → Q = 6D,
-→ 2Q = 3K`
+→ 2Q = 3K
+`
     },
     {
         title: "Frage 3: Hexenhammer",
@@ -217,7 +251,8 @@ Die beiden Frauen Agnes Bader und Anna Mindelheimer wurden von mir verhaftet und
         Der Grüne Turm diente über Jahrhunderte als Gefängnis. 
         Auch Agnes Bader und Anna Mindelheimer wurden hier 1484 verhört und gefoltert. 
         Nach ihrem erzwungenen Geständnis verurteilte sie das Ravensburger Stadtgericht zum Tod auf dem Scheiterhaufen.
-        TODO: Bild der Hinweistafel`
+        `,
+         explanationImage: "IMG_Gruener_Turm.jpg"
     },
     {
         title: "Frage 4: Zehntscheuer – Peter Pux",
@@ -278,8 +313,8 @@ Peter Lenk deutet auf seine Skulptur an einer Häuserecke in der Bachstraße und
 `,
         answers: ["Schwabenkinder, Mönche und Adelige", "Schwabenkinder, Lehrer und Stadtwächter", "Schwabenkinder, Knecht und Geistlicher", "Schwabenkinder, Kaufleute und Fabrikarbeiter"],
         solutions: ["Schwabenkinder, Knecht und Geistlicher"],
-        explanation: `TODO: Bild der Erklärtafel`,
-        explanationImage: "IMG_Schwabenkinder.jpg"
+        explanation: ``,
+        explanationImage: ["IMG_Schwabenkinder.jpg","IMG_Hütenkindermarkt.jpg"]
     },
     {
         title: "Frage 7: Seelhaus",
@@ -305,12 +340,12 @@ Die Antwort findet ihr übrigens an der Fassade.“
     {
         title: "Frage 8: Ratsstube",
         intro: `
-        Als ihr über den Marienplatz schlendert, bittet euch August Schuler in seiner Ratsstube und bietet euch ein Getränk an.
-        Ihr nehmt dankend an, setzt euch an die Bar und genießt die Atmosphäre der historischen Kneipe.
+Als ihr über den Marienplatz schlendert, bittet euch August Schuler in seiner Ratsstube und bietet euch ein Getränk an.
+Ihr nehmt dankend an, setzt euch an die Bar und genießt die Atmosphäre der historischen Kneipe.
+Ihr beobachtet, wie August Schuler vier befreundete Ehepaare begrüßt.        
         `,
         type: "number",
         question: `
-Ihr beobachtet, wie August Schuler vier befreundete Ehepaare begrüßt. 
 Er gibt jedem der acht Gäste die Hand.
 Anschließend begrüßen sich auch alle Gäste untereinander mit Handschlag. 
 Dabei gibt jeder jedem genau einmal die Hand – allerdings weder sich selbst noch dem eigenen Ehepartner.
@@ -402,7 +437,8 @@ Könnt ihr mir sagen, welches Tier wir dafür ausgewählt haben?‘“
 Im Familienwappen der Humpis sind drei Windhunde abgebildet – ein Symbol für Adel, Schnelligkeit und Durchsetzungsvermögen.
 Diese edlen Jagdhunde galten im Mittelalter als Ausdruck noblen Selbstbewusstseins.
 Der Windhund ist daher nicht nur ein Wappentier, sondern auch das Maskottchen des Museums Humpis-Quartier in Ravensburg.
-TODO: Bild des Wappens der Familie Humpis`
+`,
+        explanationImage: "IMG_Humpis_Quartier.jpg"    
     },
     {
         title: "Frage 12: Ravensburger Heimatlied",
@@ -441,10 +477,10 @@ Doch bevor ihr oben ankommt, wartet eine kleine Herausforderung auf euch ...
         question: `
 Der Mehlsack ist 51 Meter hoch und hat insgesamt 253 Stufen bis zur Aussichtsplattform.
 Ein Besucher steigt den Turm in einem ungewöhnlichen Rhythmus hinauf:
-- Zuerst nimmt er eine Stufe auf einmal.
-- Danach nimmt er zwei Stufen auf einmal.
-- Anschließend nimmt er drei Stufen auf einmal.
-- Dann beginnt das Ganze wieder von vorne: eine, zwei, drei Stufen ...
+Zuerst nimmt er eine Stufe auf einmal.
+Danach nimmt er zwei Stufen auf einmal.
+Anschließend nimmt er drei Stufen auf einmal.
+Dann beginnt das Ganze wieder von vorne: eine, zwei, drei Stufen ...
 Er wiederholt dieses Muster, bis er die Aussichtsplattform erreicht.
 Frage: Wie viele einzelne Schritte benötigt der Besucher insgesamt, um die Plattform zu erreichen?
 `,
@@ -501,7 +537,7 @@ Doch sagt: Auf welchem Platz ist Eberhart gelandet?“
         solutions: ["8"],
         explanation: `Bei einem Turnier mit zwei Teilnehmern gibt es genau einen Waffengang. Bei drei Teilnehmern gibt es drei Waffengänge, bei vier Teilnehmern sechs Waffengänge, bei fünf Teilnehmern zehn Waffengänge, bei sechs Teilnehmern 15 Waffengänge, bei sieben Teilnehmern 21 Waffengänge, bei acht Teilnehmern 28 Waffengänge und bei neun Teilnehmern 36 Waffengänge.
 Also nahmen genau 9 Ritter an dem Turnier teil und Ritter Eberhart wurde Achter.`
-    }*/
+    }
 ];
 
 let current = 0;    
@@ -523,7 +559,7 @@ function showQuestion() {
     box.classList.toggle("answer-grid", Boolean(question.answerIllustrations));
     document.getElementById("questionTitle").textContent = question.title;
     document.getElementById("questionContext").textContent = question.intro || "";
-    document.getElementById("questionText").innerHTML = question.question.replace(/\n/g, "<br>");
+    document.getElementById("questionText").innerHTML = question.question;
     const illustrationContainer = document.getElementById("questionIllustrations");
     illustrationContainer.innerHTML = "";
     illustrationContainer.hidden = !question.illustrations;
@@ -619,12 +655,22 @@ function submitAnswer(answer, selectedButton) {
         : `Nicht ganz. Richtige Antwort: ${question.solutions.join(" oder ")}`;
     feedback.innerHTML = `<p><strong>${answerFeedback}</strong></p><p>${question.explanation.replace(/\n/g, "<br>")}</p>`;
     if (question.explanationImage) {
-        const image = document.createElement("img");
-        image.className = "explanation-image";
-        image.src = question.explanationImage;
-        image.alt = "Hinweisbild zur Erklärung";
-        image.loading = "lazy";
-        feedback.appendChild(image);
+        const explanationImages = Array.isArray(question.explanationImage)
+            ? question.explanationImage
+            : [question.explanationImage];
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "explanation-images";
+
+        explanationImages.forEach((source, index) => {
+            const image = document.createElement("img");
+            image.className = "explanation-image";
+            image.src = source;
+            image.alt = `Hinweisbild ${index + 1} zur Erklärung`;
+            image.loading = "lazy";
+            imageContainer.appendChild(image);
+        });
+
+        feedback.appendChild(imageContainer);
     }
     box.appendChild(feedback);
 
@@ -647,33 +693,16 @@ function next() {
 function finish() {
     document.getElementById("quiz").style.display = "none";
     document.getElementById("result").style.display = "block";
+    const scoreLevel = scoreLevels.find((level) => score <= level.max);
+
     document.getElementById("resultTitle").textContent = outtroContent.title;
     document.getElementById("resultText1").innerHTML = outtroContent.text1;
     document.getElementById("resultText2").innerHTML = outtroContent.text2;
     document.getElementById("resultText3").innerHTML = outtroContent.text3;
     document.getElementById("resultText4").innerHTML = outtroContent.text4;
     document.getElementById("resultScore").innerHTML = `Ihr habt <strong>${score} von ${questions.length} Fragen</strong> richtig beantwortet.`;
-
-    const evaluation = score === 14
-        ? outtroContent.Auswertung_14
-        : score >= 12
-            ? outtroContent.Auswertung_12bis13
-            : score >= 9
-                ? outtroContent.Auswertung_9bis11
-                : score >= 5
-                    ? outtroContent.Auswertung_5bis8
-                    : outtroContent.Auswertung_0bis4;
-    document.getElementById("resultFeedback").textContent = evaluation;
-    const award = score === 14
-        ? { title: "Ritter von Ravensburg", image: "urkunde-ritter.svg" }
-        : score >= 12
-            ? { title: "Meister der Rätsel", image: "urkunde-meister.svg" }
-            : score >= 9
-                ? { title: "Ravensburger Stadtexperte", image: "urkunde-stadtexperte.svg" }
-                : score >= 5
-                    ? { title: "Geschichtskenner von Ravensburg", image: "urkunde-geschichtskenner.svg" }
-                    : { title: "Reisender durch Ravensburg", image: "urkunde-reisender.svg" };
+    document.getElementById("resultFeedback").textContent = scoreLevel.evaluation;
     const awardImage = document.getElementById("resultAward");
-    awardImage.src = award.image;
-    awardImage.alt = `Auszeichnung: ${award.title}`;
+    awardImage.src = scoreLevel.image;
+    awardImage.alt = `Auszeichnung: ${scoreLevel.title}`;
 }
