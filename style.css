@@ -93,6 +93,62 @@ h2 {
     margin-bottom: 20px;
 }
 
+.route-map {
+    position: relative;
+    width: 100%;
+    margin: 18px 0;
+    overflow: hidden;
+    border: 2px solid var(--ravensburg-blue);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.route-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.route-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.route-line line {
+    stroke: var(--ravensburg-blue);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 2;
+    vector-effect: non-scaling-stroke;
+}
+
+.route-marker {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(11, 75, 140, 0.35);
+}
+
+.route-marker-current {
+    background: var(--ravensburg-blue-light);
+    color: var(--ravensburg-blue);
+}
+
+.route-marker-next {
+    background: var(--ravensburg-blue);
+    color: #fff;
+}
+
 .result-evaluation {
     margin: 22px 0;
     padding: 14px 18px;
@@ -448,6 +504,12 @@ input:focus {
     #middleText,
     #resultText {
         font-size: 17px;
+    }
+
+    .route-marker {
+        width: 16px;
+        height: 16px;
+        font-size: 8px;
     }
 
     #questionText {

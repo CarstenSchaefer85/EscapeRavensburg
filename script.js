@@ -156,6 +156,23 @@ const scoreLevels = [
 ];
 
 
+const routeStations = [
+    { label: "Rathaus", x: 48, y: 44 },
+    { label: "Waagehaus", x: 41, y: 49 },
+    { label: "Kornmarkt", x: 24, y: 41 },
+    { label: "Zehntscheuer", x: 15, y: 62 },
+    { label: "St. Jodok", x: 31, y: 70 },
+    { label: "Bachstraße", x: 50, y: 78 },
+    { label: "Seelhaus", x: 45, y: 59 },
+    { label: "Ratsstube", x: 49, y: 52 },
+    { label: "Kornhaus", x: 56, y: 47 },
+    { label: "Ravensburger-Puzzle", x: 46, y: 47 },
+    { label: "Humpis-Quartier", x: 60, y: 31 },
+    { label: "Marktstraße", x: 63, y: 31 },
+    { label: "Mehlsack", x: 74, y: 30 },
+    { label: "Veitsburg", x: 87, y: 18 }
+];
+
 const questions = [
     {
         title: "Frage 1: Rathaus und Oberbürgermeisterwahl",
@@ -375,46 +392,45 @@ Seit 1984 beherbergte es die Ravensburger Stadtbücherei und wurde damit vom Spe
 Doch genug der Geschichte! Ein guter Baumeister achtet schließlich auf jedes Detail.
 Schaut euch die Fassaden einmal genauer an.“
         `,
-        type: "number",
+        type: "selection",
         question: `
 Stellt euch vor das Kornhaus und betrachtet die Gebäudeseiten.
 Zählt sämtliche Fenster auf allen Gebäudeseiten – vom Erdgeschoss bis zum obersten Stockwerk.
 Achtung: Die Fenster im Dachbereich (Dachfenster) werden nicht mitgezählt.
 Frage: Wie viele Fenster hat das Kornhaus auf allen Gebäudeseiten insgesamt?
         `,
-        answers: [],
-        solutions: ["15"],
+        answers: [2],
+        solutions: ["Nordseite", "Ostseite", "Südseite", "Westseite"],
         explanation: `
         Die Bücherei hat auf der Nortseite insgesamt 15 Fenster, 
-        auf der Ostseite XXX Fenster, 
-        auf der Südseit XXX Fester
-        und auf der Westseite XXX Fenster.
-        Damit lautet die Anwort XXX Fenster.
-        /TODO: Bilder von den anderen Seiten.
+        auf der Westseite 16 Fenster, 
+        auf der Südseit 15 Fester
+        und auf der Ostseite 18 Fenster.
+        Damit ist Ostseite die richtige Anwort.
         `,
-        explanationImage: "IMG_Kornhaus.jpg"
+        explanationImage: "[IMG_Kornhaus_Nord.jpg,IMG_Kornhaus_Ost.jpg,IMG_Kornhaus_Süd.jpg,IMG_Kornhaus_West.jpg]"
     },
     {
-        title: "Frage 10: Ravensburger Puzzel",
+        title: "Frage 10: Ravensburger Puzzle",
         intro: `
         Neben dem Rathaus trefft ihr Otto Robert Maier, den Gründer des Ravensburger Spieleverlags.
-        "Ravensburg ist die Stadt der Spiele und Puzzel", erzählt er euch stolz.
-        "Ich habe 1883 das Unternehmen gegründet und heute sind Ravensburger Puzzel weltweit bekannt und beliebt."
+        "Ravensburg ist die Stadt der Spiele und Puzzle", erzählt er euch stolz.
+        "Ich habe 1883 das Unternehmen gegründet und heute sind Ravensburger Puzzle weltweit bekannt und beliebt."
 `,
         type: "selection",
         question: `
-"Es gibt ein besonderes Puzzel, das aus gleich viele Innenteile wie Randteile besteht.
+"Es gibt ein besonderes Puzzle, das aus gleich viele Innenteile wie Randteile besteht.
 Randteile sind alle Puzzleteile, die mindestens eine gerade Außenkante besitzen. 
 Innenteile sind vollständig von anderen Teilen umgeben.
-Könnt ihr mir sagen, wie viele Teile dieses besondere Puzzel hat?", fragt er euch.
+Könnt ihr mir sagen, wie viele Teile dieses besondere Puzzle hat?", fragt er euch.
         `,
         answers: ["35", "40", "48", "55"],
         solutions: ["48"],
-        explanation: `Ein Puzzel mit 35 Teilen hat 5x7 Teile, also 15 Innenteile und 20 Randteile.
-        Ein Puzzel mit 40 Teilen hat 5x8 Teile, also 18 Innenteile und 22 Randteile.
-        Ein Puzzel mit 48 Teilen hat 6x8 Teile, also 24 Innenteile und 24 Randteile.
-        Ein Puzzel mit 55 Teilen hat 5x11 Teile, also 27 Innenteile und 28 Randteile.
-        Hinweis: Ein Puzzel mit 60 Teilen hat 5x12 Teile und damit mit 30 auch gleich vielen Innenteilen und Randteilen.`
+        explanation: `Ein Puzzle mit 35 Teilen hat 5x7 Teile, also 15 Innenteile und 20 Randteile.
+        Ein Puzzle mit 40 Teilen hat 5x8 Teile, also 18 Innenteile und 22 Randteile.
+        Ein Puzzle mit 48 Teilen hat 6x8 Teile, also 24 Innenteile und 24 Randteile.
+        Ein Puzzle mit 55 Teilen hat 5x11 Teile, also 27 Innenteile und 28 Randteile.
+        Hinweis: Ein Puzzle mit 60 Teilen hat 5x12 Teile und damit mit 30 auch gleich vielen Innenteilen und Randteilen.`
     },
     {
         title: "Frage 11: Humpis Quartier",
@@ -681,13 +697,47 @@ function submitAnswer(answer, selectedButton) {
 }
 
 function next() {
-    current++;
-    if (current >= questions.length) {
+    if (current >= questions.length - 1) {
         finish();
     } else {
-        showQuestion();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showRoute();
     }
+}
+
+function showRoute() {
+    const currentStation = routeStations[current];
+    const nextStation = routeStations[current + 1];
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("middle").style.display = "block";
+    document.getElementById("middleTitle").textContent = `Nächste Station: ${nextStation.label}`;
+
+    const currentMarker = document.getElementById("currentRouteMarker");
+    const nextMarker = document.getElementById("nextRouteMarker");
+    currentMarker.hidden = false;
+    nextMarker.hidden = false;
+    currentMarker.style.left = `${currentStation.x}%`;
+    currentMarker.style.top = `${currentStation.y}%`;
+    currentMarker.textContent = String(current + 1);
+    nextMarker.style.left = `${nextStation.x}%`;
+    nextMarker.style.top = `${nextStation.y}%`;
+    nextMarker.textContent = String(current + 2);
+
+    const lineSegment = document.getElementById("routeLineSegment");
+    lineSegment.setAttribute("x1", currentStation.x);
+    lineSegment.setAttribute("y1", currentStation.y);
+    lineSegment.setAttribute("x2", nextStation.x);
+    lineSegment.setAttribute("y2", nextStation.y);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function continueQuiz() {
+    document.getElementById("middle").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+    current++;
+    showQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function finish() {
@@ -705,4 +755,5 @@ function finish() {
     const awardImage = document.getElementById("resultAward");
     awardImage.src = scoreLevel.image;
     awardImage.alt = `Auszeichnung: ${scoreLevel.title}`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }

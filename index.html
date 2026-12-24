@@ -32,11 +32,19 @@
 		</div>
 	</div>
 	
-	<!-- ZUSATZSEITE NACH FRAGE 6 -->
+<!-- KARTENANSICHT ZWISCHEN DEN FRAGEN -->
     <div id="middle" style="display:none">
         <h1 id="middleTitle"></h1>
         <div id="middleText"></div>
-        <button onclick="continueQuiz()">Weiter</button>
+        <div id="routeMap" class="route-map">
+            <img src="IMG_Ravensburg_Karte.jpg" alt="Karte von Ravensburg">
+            <svg id="routeLine" class="route-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line id="routeLineSegment" x1="0" y1="0" x2="0" y2="0"></line>
+            </svg>
+            <div id="currentRouteMarker" class="route-marker route-marker-current" hidden></div>
+            <div id="nextRouteMarker" class="route-marker route-marker-next" hidden></div>
+        </div>
+        <button onclick="continueQuiz()">Nächste Frage</button>
     </div>
 
     <!-- SCHLUSS -->
